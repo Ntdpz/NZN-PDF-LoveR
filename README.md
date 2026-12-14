@@ -79,7 +79,7 @@ PDF LoveR ใช้ [GNU AGPLv3](LICENSE) นำซอร์สไปใช้ �
 <details>
 <summary><strong>รองรับเครื่องไหน?</strong></summary>
 
-ชุดดาวน์โหลดสำหรับ Windows 10 / 11 แบบ 64-bit ขณะนี้ทดสอบบน Windows 10 แล้ว
+ชุดดาวน์โหลดสำหรับ Windows 10 / 11 แบบ 64-bit รุ่น 1.15.0 ผ่านการทดสอบบน Windows 11 แล้ว [ผลการทดสอบ](docs/distribution-1.15.0.json)
 ยังไม่มีชุดสำหรับ macOS, Linux หรือ Windows 32-bit
 
 </details>
@@ -112,7 +112,7 @@ PDF ที่ต้องใส่รหัสผ่านยังไม่ร�
 <details>
 <summary><strong>เปิดลิงก์ดาวน์โหลดไม่ได้ หรือ Windows ไม่ยอมเปิดโปรแกรม?</strong></summary>
 
-ลงชื่อเข้าใช้ GitHub ด้วยบัญชีที่มีสิทธิ์เข้าถึงโปรเจกต์นี้ก่อนดาวน์โหลด
+ดาวน์โหลดไฟล์จาก [หน้า Release สาธารณะ](https://github.com/Ntdpz/PDF_LoveR/releases/tag/v1.15.0)
 ไฟล์ Windows รุ่นนี้ยังไม่มีลายเซ็นดิจิทัล หากเครื่ององค์กรบล็อก ให้ผู้ดูแลเครื่องตรวจสอบและอนุญาตโปรแกรม
 
 </details>
@@ -132,6 +132,14 @@ PDF ที่ต้องใส่รหัสผ่านยังไม่ร�
 
 Python · CustomTkinter · PyMuPDF · Pillow<br>
 จัดแพ็กเกจ Windows ด้วย PyInstaller และ Inno Setup
+
+รันสคริปต์ทดสอบจาก Python environment ของโปรเจกต์
+
+- `python scripts/check.py` รันชุดทดสอบเต็มบน Windows
+- `python scripts/check.py --unit-only` รันตัวตรวจ repo และ unit tests
+- `python scripts/check.py --ui editor` รันเฉพาะ UI ของเครื่องมือแก้ไข PDF
+
+สคริปต์แสดงผลสั้น ๆ และเก็บ log, `summary.json` และภาพทดสอบไว้ใน `build-verification/checks/`
 
 คู่มือรันซอร์ส สร้างชุดแจก และทดสอบอยู่ใน [Development](docs/DEVELOPMENT.md)
 โครงสร้างและการเพิ่มเครื่องมือใหม่ดูได้ใน [Architecture](docs/ARCHITECTURE.md), [แผนภาพการทำงาน](docs/DIAGRAMS.md) และ [Contributing](CONTRIBUTING.md) · [รายการงานพัฒนาต่อ](TASKS.md)
