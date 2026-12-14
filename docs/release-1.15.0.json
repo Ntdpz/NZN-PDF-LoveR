@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "version": "1.15.0",
+  "tag": "v1.15.0",
+  "url": "https://github.com/Ntdpz/PDF_LoveR/releases/tag/v1.15.0",
+  "draft": false,
+  "latest": true,
+  "license": "AGPL-3.0-only",
+  "target_commit": "88e71329a693232be14e09a98ff630ef1707effc",
+  "assets": [
+    {
+      "name": "PDF_LoveR_1.15.0_Setup.exe",
+      "sha256": "34ddc55d2e1ff65d203dc5b5a5c3a92dfa333bc1a772754b771cf643a58abfff",
+      "bytes": 30936600,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/PDF_LoveR_1.15.0_Setup.exe",
+      "remote_download_verified": true
+    },
+    {
+      "name": "PDF_LoveR_1.15.0.exe",
+      "sha256": "76bc988f5179055be9e92c83de4189581d7183e1cb5f2badb901933c9fca5edd",
+      "bytes": 41255059,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/PDF_LoveR_1.15.0.exe",
+      "remote_download_verified": true
+    },
+    {
+      "name": "PDF_LoveR_1.15.0_Portable.zip",
+      "sha256": "d678be3ecfb76a0adac91bbc3ad6a92ce9e060cda894ff00983300ff1c6259a7",
+      "bytes": 42127170,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/PDF_LoveR_1.15.0_Portable.zip",
+      "remote_download_verified": true
+    },
+    {
+      "name": "Quick_Start_TH.txt",
+      "sha256": "3d846d8eb1e2897ea0214b2eafe4eaf6248501ec3376c2c2254896eaef744a0c",
+      "bytes": 17329,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/Quick_Start_TH.txt",
+      "remote_download_verified": true
+    },
+    {
+      "name": "License_Notices.zip",
+      "sha256": "1e739e78989ca550af519e995c2d70965c6efba19619b000862c1263759982ca",
+      "bytes": 70275,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/License_Notices.zip",
+      "remote_download_verified": true
+    },
+    {
+      "name": "pymupdf-1.28.2.tar.gz",
+      "sha256": "5e0be7908a715aa20333caddd73f1d6f01e4cd0c26e869fa2dd0b7f344da2249",
+      "bytes": 87903557,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/pymupdf-1.28.2.tar.gz",
+      "remote_download_verified": true
+    },
+    {
+      "name": "mupdf-1.28.2-source.tar.gz",
+      "sha256": "44075a84e329db55b9bef5f342a70fd26d69e48ad1d33cb89d9664581c641156",
+      "bytes": 68898646,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/mupdf-1.28.2-source.tar.gz",
+      "remote_download_verified": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "3d24f35fb6bfb4f805fbacf73ed3ea321cb68dc1ebc4065dd1bd41f0e137e6c0",
+      "bytes": 635,
+      "download_url": "https://github.com/Ntdpz/PDF_LoveR/releases/download/v1.15.0/SHA256SUMS.txt",
+      "remote_download_verified": true
+    }
+  ]
+}
