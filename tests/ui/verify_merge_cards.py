@@ -6,6 +6,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from verification_support import artifact_path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -98,7 +99,7 @@ def main():
         marker_height = grid.canvas.coords(grid.marker)[3] - grid.canvas.coords(grid.marker)[1]
         assert marker_height > 100 * grid.scaling, marker_height
         hwnd = ctypes.windll.user32.GetParent(root.winfo_id())
-        ImageGrab.grab(window=hwnd).save(ROOT/'docs/images/merge-dragging.png')
+        ImageGrab.grab(window=hwnd).save(artifact_path('docs/images/merge-dragging.png'))
         pointer(grid.canvas, '<ButtonRelease-1>', tx, ty)
         assert grid.marker is None and grid.ghost is None
         page.reorder_file(paths[0], 0)
@@ -189,7 +190,7 @@ def main():
         canvas.yview_moveto(0)
         pump(root)
         hwnd = ctypes.windll.user32.GetParent(root.winfo_id())
-        ImageGrab.grab(window=hwnd).save(ROOT/'docs/images/merge-cards.png')
+        ImageGrab.grab(window=hwnd).save(artifact_path('docs/images/merge-cards.png'))
         drag(root, grid, paths[0], paths[2], after=True)
         expected = list(page.files)
         page.output.set(str(folder/'ordered.pdf'))
@@ -209,7 +210,7 @@ def main():
                          '920/1080/1440 widths', '125% scaling', 'visible-card virtualization',
                          'reduced motion uses final visual state',
                          'merged PDF follows card order', 'no callback errors']}
-    (ROOT/'docs/merge-cards-verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    artifact_path('docs/merge-cards-verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report))
 
 

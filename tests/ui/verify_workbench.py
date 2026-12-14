@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from verification_support import artifact_path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests/ui')]
 import customtkinter as ctk
@@ -98,7 +99,7 @@ def main():
             'all_seven_tools':True,'ready_home_default':True,'fixed_save_controls_visible':True,
             'result_table_min_height':85,'selector_min_height':180,'comparison_tabs':True,
             'empty_loaded_error_disabled_states':True,'cleanup':True,'tk_errors':errors,'measurements':measurements}
-    (ROOT/f'docs/workbench-verification-{VERSION}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    artifact_path(f'docs/workbench-verification-{VERSION}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 
 

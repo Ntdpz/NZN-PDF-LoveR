@@ -3,6 +3,7 @@ import hashlib
 import json
 import platform
 from pathlib import Path
+from verification_support import artifact_path
 import sys
 import tempfile
 import time
@@ -166,7 +167,7 @@ def main():
               'max_frame_ms': round(max(renders), 2), 'max_heartbeat_gap_ms': round(gap_ms, 2),
               'visible_limit': 24, 'shared_request_limit': 16, 'cache_bytes': 6 * 1048576,
               'tk_errors': errors, 'cleanup': True}
-    (ROOT / f'docs/page-gestures-verification-{VERSION}.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    artifact_path(f'docs/page-gestures-verification-{VERSION}.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report))
 
 

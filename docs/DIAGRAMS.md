@@ -52,7 +52,8 @@
    ตรวจ browser ที่ 1440×900, 1600×1000, 1920×1080 และ 2048×1320
 4. ตรวจภาพ light/dark จริง ถ้าต้องแก้ ให้แก้ JSON แล้ว validate/deliver ใหม่;
    ห้ามแก้ HTML ที่สร้างแล้วด้วยมือ
-5. รัน `python scripts/check.py` และ stage source, JSON, HTML, receipts, manifest พร้อมกัน
+5. รัน `python scripts/check.py` ดูผลสรุปและ log ใน `build-verification/checks/`
+   แล้ว stage source, JSON, HTML, receipts และ manifest พร้อมกัน
 6. `python scripts/update_diagrams.py --check --staged` ต้องผ่านก่อน commit
 
 `--check` ใช้ Python อย่างเดียวและอ่านอย่างเดียว ตรวจชื่อ/เนื้อหา source รวมไฟล์ใหม่

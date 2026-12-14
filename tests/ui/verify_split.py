@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import shutil
 import subprocess
 import sys
@@ -182,7 +183,7 @@ def main():
                          'retained state and busy guards', 'missing/corrupt source recovery',
                          '240-page bounded thumbnails and paged output preview',
                          '920x700 and 125% scaling', 'preview child cleanup', 'no Tk callback errors']}
-    (ROOT / 'docs/split-verification.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    artifact_path('docs/split-verification.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report))
 
 

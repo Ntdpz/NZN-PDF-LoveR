@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import sys
 import tempfile
 import time
@@ -108,7 +109,7 @@ def main():
         for p in sources:assert hashlib.sha256(p.read_bytes()).hexdigest()==hashes[p]
     assert not errors,errors
     report={'version':VERSION,'passed':True,'cases':cases,'checks':['per-document ascending ranges','thumbnail toggle and all pages','invalid and empty selections','cancel and retained state','actual selected PNG pixels and original filenames','CSV selected rows','changed source refusal before output','1000-page viewport/cache bound','inspection errors and busy guards','dialog close on navigation/removal/destruction'],'tk_errors':errors,'scope':'Windows development source app, synthetic PDFs; not physical low-spec certification'}
-    (ROOT/f'docs/image-selection-verification-{VERSION}.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    artifact_path(f'docs/image-selection-verification-{VERSION}.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 
 if __name__=='__main__':main()

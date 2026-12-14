@@ -2,6 +2,7 @@
 import csv
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import sys
 import tempfile
 import time
@@ -88,7 +89,7 @@ def main():
     evidence = {"passed": True, "cases": cases, "event_queue_capacity": 32,
                 "warning_preview_limit": 50, "source_settings_retained": True,
                 "native_callback_errors": failures, "limitations": ["Development Windows PC; physical low-spec HDD machine not tested"]}
-    (ROOT / "docs/image-ui-verification-1.8.0.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    artifact_path("docs/image-ui-verification-1.8.0.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print("PASS: formats, pixel controls, size validation, 61 warnings, bounded queue, state retention, 920x700 at 100%/125%")
 
 

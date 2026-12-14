@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from verification_support import artifact_path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -84,7 +85,7 @@ def main():
         _, action = enter(root, app.merge.cards.canvas, [paths[0]])
         assert action == 'copy' and app.file_drop.banner.winfo_ismapped()
         hwnd = ctypes.windll.user32.GetParent(root.winfo_id())
-        ImageGrab.grab(window=hwnd).save(ROOT/'docs/images/file-drop.png')
+        ImageGrab.grab(window=hwnd).save(artifact_path('docs/images/file-drop.png'))
         root.tk.call('tkdnd::olednd::HandleDragLeave', app.merge.cards.canvas._w)
         assert not app.file_drop.banner.winfo_ismapped()
         assert not errors, errors
@@ -99,7 +100,7 @@ def main():
                          'mixed unsupported files and folders', 'missing and corrupt files',
                          'PNG and merge queues remain independent', 'busy drop refusal',
                          'hover feedback and cancellation', 'cleanup without callback errors']}
-    (ROOT/'docs/file-drop-verification.json').write_text(json.dumps(report, indent=2)+'\n',encoding='utf-8')
+    artifact_path('docs/file-drop-verification.json').write_text(json.dumps(report, indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report))
 
 

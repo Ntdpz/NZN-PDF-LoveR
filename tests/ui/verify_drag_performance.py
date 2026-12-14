@@ -4,6 +4,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from verification_support import artifact_path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -166,7 +167,7 @@ def main():
                          'latest pointer wins', 'same drop position does not repaint',
                          'event loop heartbeat during drag and edge scrolling', 'quick release',
                          'preview pause/resume and worker recovery', 'no callback errors']}
-    (ROOT/f'docs/drag-performance-{VERSION}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    artifact_path(f'docs/drag-performance-{VERSION}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report))
 
 

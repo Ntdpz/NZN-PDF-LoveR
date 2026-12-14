@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import statistics
 import sys
 import tempfile
@@ -110,7 +111,7 @@ def main():
             'elapsed_time_verified':True,'reduced_motion_verified':True,'source_hashes_preserved':True,
             'heartbeat_gap_p95_ms':round(gaps[int(len(gaps)*0.95)],2),'heartbeat_gap_max_ms':round(max(gaps),2),
             'tk_errors':errors,'limitations':['Development Windows PC; not physical 2-core/4-GiB/HDD proof','Worker gates simulate I/O delay before real inspection/export; heartbeat includes screenshots and test overhead']}
-    (ROOT/f'docs/activity-verification-{VERSION}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    artifact_path(f'docs/activity-verification-{VERSION}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print('PASS: all seven tools, inspection/export/error, elapsed time, idle/hidden cleanup, reduced motion and 100%/125% layout')
 
 

@@ -35,7 +35,7 @@ PDF_LoveR/
 ├── tests/
 │   ├── unit/                       Engines and extension boundaries
 │   └── ui/                         Native Windows behavior and performance
-├── scripts/check.py                Sequential verification runner
+├── scripts/check.py                Sequential verification with local logs and JSON summary
 ├── packaging/                      Shared specs, build, installer, verification
 ├── docs/                           Product guides and verified results
 └── dist/PDF_LoveR_<VERSION>/        Local generated distribution (ignored)
@@ -134,6 +134,11 @@ The package version and all Windows output filenames come from `version.py`.
 The Windows packages copy the project's AGPLv3 license and the bundled
 components' notices. The distribution also exposes the notices as a separate
 ZIP. Matching PyMuPDF and MuPDF source archives are supplied with release assets.
+
+The source checker runs guards, unit tests and native UI scripts in order.
+Its subprocesses stream to per-step files. The console shows the result and
+a bounded tail on failure. UI reports and captures use the run's artifact
+directory, preserving reviewed files in the checkout.
 
 See [Contributing](../CONTRIBUTING.md) for the extension procedure and
 [Development](DEVELOPMENT.md) for runnable checks and builds.

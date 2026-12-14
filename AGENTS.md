@@ -7,9 +7,15 @@
 - Shared controls, icons and tokens belong in `ui/`. Windows integration belongs in `platform/`.
 - Tk widgets run on the main thread. Workers report through queues. Thumbnail rendering stays in a separate spawned process.
 - Read `docs/ARCHITECTURE.md` and `CONTRIBUTING.md` before extending the application.
-- Run `python scripts/check.py` for a feature or structural change. UI checks run sequentially on Windows.
+- Use the scripted verification workflow below for feature and structural changes.
 - Change the version only in `pdf_lover/version.py`. Build with `packaging/build_release.ps1` and verify with `packaging/verify_distribution.ps1`.
 - Generated builds, local logs and build tools stay out of Git. Preserve original documents and existing output when changing PDF operations.
+
+## Scripted verification
+
+- Run `python scripts/check.py` once for final source verification on Windows. It runs guards, unit tests and native UI cases sequentially. Use `--unit-only` when only guards and unit tests are needed or Windows UI is unavailable. Use `--ui editor rotate` with the relevant case names for focused UI checks during development.
+- Use the runner for test coverage that already has a script. Read its short console result and `summary.json` under `build-verification/checks/`. Open the failing step's log only when the printed tail is insufficient. Test reports and screenshots stay in that run's artifacts directory.
+- Run the native suite with a working TkDnD environment and Poppler on PATH. Use direct UI interaction for behavior the scripts do not cover and inspect required visual evidence yourself.
 
 ## Architecture update hook (required for agents)
 

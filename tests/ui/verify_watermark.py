@@ -19,7 +19,7 @@ from pdf_lover.features.watermark.service import stamp_page
 from tests.unit.test_pdf_merge import make_pdf
 from verify_merge import pump,capture,dispose
 from verify_split import wait
-from verify_order import native_focus
+from verification_support import artifact_path, focus_widget
 
 
 def main():
@@ -79,7 +79,7 @@ def main():
             def blocked(plan,progress=None,cancel=None):
                 entered.set();cancel.wait(5);checkpoint(cancel)
             with patch.object(page,'export',blocked):
-                native_focus(root,root)
+                focus_widget(root,root)
                 root.event_generate('<Control-Return>');pump(root,.1)
                 assert entered.is_set(),'Ctrl+Enter did not start watermark'
                 page.request_cancel();wait(root,app)
@@ -142,7 +142,7 @@ def main():
         'preview_matches_output':True,'poppler_unchanged_regions':True,'thai_embedded':True,
         'rotations':[0,90,180,270],'cropbox':True,'cancel_retry':True,'source_unchanged':True,
         'limitations':['Windows10 development host; no physical4GB/HDD or Windows11 certification','Poppler independent renderer; another physical computer not used']}
-    (ROOT/'docs/watermark-verification-1.14.0.json').write_text(json.dumps(report,indent=2)+'\n')
+    artifact_path('docs/watermark-verification-1.14.0.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 
 

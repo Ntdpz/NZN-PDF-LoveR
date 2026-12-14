@@ -176,7 +176,7 @@
       "dot": "emerald",
       "title": "เครื่องมือพัฒนา",
       "items": [
-        "unit + native UI รวม editor/หมุน/ภาพโปร่งใส",
+        "check.py สรุป unit และ UI พร้อม log/JSON",
         "Archify 9/9 · ตรวจภาพจริง light/dark"
       ]
     },

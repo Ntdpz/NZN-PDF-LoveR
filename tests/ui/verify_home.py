@@ -5,9 +5,10 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from verification_support import artifact_path
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS = ROOT / 'build-verification' / 'ui'
+ARTIFACTS = artifact_path("build-verification/ui")
 sys.path.insert(0, str(ROOT))
 import customtkinter as ctk
 import pymupdf

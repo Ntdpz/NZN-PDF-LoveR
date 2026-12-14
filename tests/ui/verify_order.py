@@ -3,6 +3,7 @@ import hashlib
 import ctypes
 import json
 from pathlib import Path
+from verification_support import artifact_path, focus_widget
 import subprocess
 import sys
 import tempfile
@@ -21,18 +22,6 @@ from pdf_lover.diagnostics.self_test import native_drop
 from test_pdf_merge import make_pdf
 from verify_merge import pump, capture, dispose
 from verify_split import wait
-
-
-def native_focus(root, widget):
-    """Acquire focus before a gesture/key; never lift during an active gesture."""
-    hwnd=ctypes.windll.user32.GetAncestor(root.winfo_id(),2)
-    deadline=time.monotonic()+10
-    while (root.focus_get()!=widget or ctypes.windll.user32.GetForegroundWindow()!=hwnd) and time.monotonic()<deadline:
-        if root.state()=='iconic':
-            root.deiconify()
-        root.lift();root.focus_force();widget.focus_force();pump(root,.05)
-    assert root.focus_get()==widget and ctypes.windll.user32.GetForegroundWindow()==hwnd,('Native focus unavailable before input', str(root.focus_get()), str(widget), hwnd, ctypes.windll.user32.GetForegroundWindow(), root.state(), widget.winfo_ismapped(), root.grab_current())
-    return hwnd
 
 
 def main():
@@ -75,14 +64,16 @@ def main():
         tx1,ty1,tx2,ty2 = selector.visible[target]
         tx,ty = int(tx2-3), int((ty1+ty2)/2-selector.canvas.canvasy(0))
         interruptions=[]
-        hwnd=native_focus(root,selector.canvas)
+        focus_widget(root,selector.canvas)
+        hwnd=ctypes.windll.user32.GetAncestor(root.winfo_id(),2)
         def focus_out(_):
             foreground=ctypes.windll.user32.GetForegroundWindow()
             if foreground!=hwnd:interruptions.append(foreground)
         focus_binding=selector.canvas.bind('<FocusOut>',focus_out,add='+')
         try:
             for attempt in range(3):
-                native_focus(root,selector.canvas)
+                focus_widget(root,selector.canvas)
+                started_in_foreground=ctypes.windll.user32.GetForegroundWindow()==hwnd
                 start_interruptions=len(interruptions)
                 selector.canvas.event_generate('<ButtonPress-1>', x=sx, y=sy)
                 selector.canvas.event_generate('<B1-Motion>', x=tx, y=ty)
@@ -90,7 +81,7 @@ def main():
                 if selector.drag and selector.drag['active']:
                     break
                 foreground=ctypes.windll.user32.GetForegroundWindow()
-                external=len(interruptions)>start_interruptions or foreground!=hwnd
+                external=len(interruptions)>start_interruptions or (started_in_foreground and foreground!=hwnd)
                 assert external and attempt<2,'Drag failed without proven external focus interruption'
                 assert selector.order==tuple(range(1,9)),'Interrupted gesture unexpectedly committed'
             assert selector.drag and selector.drag['active']
@@ -223,11 +214,11 @@ def main():
             selector.expression.set('2')
             selector.delete_selected()
             assert len(selector.order)==239
-            native_focus(root,selector.canvas)
+            focus_widget(root,selector.canvas)
             selector.canvas.event_generate('<KeyPress>',keycode=90,state=4)
             pump(root,.1)
             assert len(selector.order)==240
-            native_focus(root,selector.canvas)
+            focus_widget(root,selector.canvas)
             selector.canvas.event_generate('<KeyPress>',keycode=89,state=4)
             pump(root,.1)
             assert len(selector.order)==239
@@ -245,7 +236,7 @@ def main():
                 assert widget.winfo_rooty()+widget.winfo_height() <= root.winfo_rooty()+root.winfo_height()
             for widget in page.order_focus:
                 if widget.cget('state') != 'disabled':
-                    native_focus(root,widget)
+                    focus_widget(root,widget)
                     pump(root,.04)
                     canvas = page.order_options._parent_canvas
                     assert widget.winfo_rooty() >= canvas.winfo_rooty(), (widget, 'above')
@@ -290,7 +281,7 @@ def main():
               'minimum_window':[920,700],'scaling':[1,1.25],'worker_cleanup':True,'tk_errors':errors}
     report['interaction']=interaction
     report['limitations']=['Development Windows host; affinity is not physical 2-core / 4-GiB / HDD certification']
-    (ROOT/'docs/order-verification-1.13.0.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    artifact_path('docs/order-verification-1.13.0.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 
 

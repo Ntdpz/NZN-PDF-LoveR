@@ -7,6 +7,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from verification_support import artifact_path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import customtkinter as ctk
@@ -16,8 +17,7 @@ from pdf_lover.app import App
 from pdf_lover.features.png.service import convert_pdf
 from pdf_lover.ui.theme import COLORS, export_css
 
-PROJECT = Path(__file__).resolve().parents[2]
-ARTIFACTS = PROJECT / "build-verification" / "ui"
+ARTIFACTS = artifact_path("build-verification/ui")
 
 
 def contrast(a, b):
@@ -44,7 +44,7 @@ def pump(root, seconds=0.5):
 
 def main():
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    (PROJECT / "tokens.css").write_text(export_css(), encoding="utf-8")
+    artifact_path("tokens.css").write_text(export_css(), encoding="utf-8")
     for ink, paper in (("ink", "paper"), ("muted", "surface"), ("muted", "paper"),
                        ("accent-ink", "accent"), ("graphite-muted", "graphite"),
                        ("success", "surface"), ("error", "surface")):

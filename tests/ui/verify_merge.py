@@ -8,9 +8,10 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from verification_support import artifact_path
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACTS = ROOT / 'build-verification' / 'ui'
+ARTIFACTS = artifact_path("build-verification/ui")
 sys.path[:0] = [str(ROOT), str(ROOT/'tests')]
 import customtkinter as ctk
 import pymupdf
@@ -156,7 +157,7 @@ def main():
                          'retained merge state across tools', 'busy navigation/reorder/start guards',
                          'successful merge and file order', 'missing source recovery', 'Poppler pixel equivalence',
                          '920x700 layout', '125% scaling', 'no callback errors']}
-    (ROOT/'docs/merge-verification.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    artifact_path('docs/merge-verification.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps(report))
 
 

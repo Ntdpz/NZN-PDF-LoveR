@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import subprocess
 import sys
 import tempfile
@@ -100,7 +101,7 @@ def main():
         'preview_matches_output':True,'poppler_unchanged_regions':True,'thai_embedded':True,
         'rotations':[0,90,180,270],'cropbox':True,'cancel_retry':True,'source_unchanged':True,
         'limitations':['Windows10 development host; no physical4GB/HDD or Windows11 certification','Poppler independent renderer; another physical computer not used']}
-    (ROOT/'docs/page-numbers-verification-1.12.0.json').write_text(json.dumps(report,indent=2)+'\n')
+    artifact_path('docs/page-numbers-verification-1.12.0.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
 
 

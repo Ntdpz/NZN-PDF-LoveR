@@ -3,6 +3,7 @@ from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import subprocess
 import sys
 import tempfile
@@ -113,7 +114,7 @@ def main():
         assert all(w.process is None or not w.process.is_alive() for w in workers)
         assert not errors,errors
     report={'passed':True,'tools':verified,'extract_modes':['single','pages'],'delete_all_blocked':True,'bounded_preview':{'thumbnails_visible_limit':24,'shared_requests':16,'cache':32,'table_rows':25,'document_pages':240},'native_drop':True,'busy_guard':True,'workers_closed':True,'tk_errors':errors,'minimum_window':[920,700],'scaling':[1,1.25]}
-    (ROOT/'docs/page-tools-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    artifact_path('docs/page-tools-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
 
 

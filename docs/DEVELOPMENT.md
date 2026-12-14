@@ -5,12 +5,12 @@ maintaining the source and producing builds.
 
 ## Set up and run
 
-Use Python 3.10+ on Windows:
+For the native Windows checks, use Python 3.13 with Tcl/Tk 8.6.
 
 ```powershell
 git clone git@github.com:Ntdpz/PDF_LoveR.git
 cd PDF_LoveR
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
 python -m pdf_lover
@@ -39,11 +39,21 @@ flow, and [Contributing](../CONTRIBUTING.md) before adding a feature.
 
 ```powershell
 python scripts/check.py
+python scripts/check.py --unit-only
+python scripts/check.py --ui editor rotate
 ```
 
-This runs unit tests followed by Windows UI checks sequentially. Use
-`python scripts/check.py --unit-only` for engine-only checks or a host without
-Windows UI. The native merge fidelity check requires Poppler `pdftoppm` in PATH.
+The default runs the diagram and low-spec guards, unit tests and Windows UI
+checks sequentially. Use `--unit-only` for guards and unit tests, or `--ui`
+with case names to run those UI checks alone. Put Poppler's `pdftoppm`,
+`pdffonts` and `pdftotext` on PATH for the full suite.
+
+Each run prints a short result and writes one log per step and a `summary.json`
+under `build-verification/checks/`. It stops at the first failed check,
+prints the end of its log and returns a nonzero exit code. Native screenshots
+and generated reports are in the run's `artifacts/` directory. Use
+`artifact_path()` in `tests/ui/verification_support.py` for new native test
+outputs. Direct invocations retain their usual documentation paths.
 
 Individual checks can be run directly:
 
@@ -69,9 +79,8 @@ Architecture checks protect ready-tool registration and verify that PDF engines
 can import without loading Tk. PNG engine checks also preserve existing output
 on repeat conversion.
 
-Reports are stored in `docs/`; local UI captures and scratch work go into
-`build-verification/`. UI checks drive Windows TkDnD adapter callbacks rather
-than automating Explorer's physical mouse gesture.
+Reviewed reports are kept in `docs/`. UI checks drive Windows TkDnD adapter
+callbacks for file drop.
 
 ## Build and verify distributions
 

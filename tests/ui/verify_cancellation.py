@@ -4,6 +4,7 @@ import hashlib
 import importlib
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import sys
 import tempfile
 import threading
@@ -129,7 +130,7 @@ def main():
             'busy_until_cleanup':True,'preview_cleanup':True,'tk_errors':errors,
             'limitations':['Development Windows PC, not physical 2-core/4-GiB/HDD certification',
                            'Gates at actual engine progress checkpoints simulate native I/O delay; native calls finish before stopping']}
-    (ROOT/f'docs/cancellation-verification-{VERSION}.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    artifact_path(f'docs/cancellation-verification-{VERSION}.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print('PASS: seven tools stop/retry, six inspection paths, safe partial output, source hashes, 100%/125% layout and cleanup')
 
 

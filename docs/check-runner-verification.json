@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "host": "Windows 11 x64 build 26300, Intel Core Ultra 9 275HX, 63.43 GiB, NVMe SSD",
+  "workload": "Focused native editor check on the 240-page synthetic PDF at 100% and 125% scaling, plus runner pass and failure regression tests",
+  "targeted_cases": [
+    "editor",
+    "order",
+    "watermark",
+    "selector"
+  ],
+  "runner_contract_tests": 2,
+  "focus_run_seconds": 15.64,
+  "editor_and_preview_private_mib": [
+    132.6,
+    133.52
+  ],
+  "preview_matches_saved": true,
+  "source_and_existing_output_preserved": true,
+  "artifacts_in_run_directory": true,
+  "max_failure_log_tail_bytes": 3000,
+  "limits": "Uses a warm development host and a synthetic PDF. Results do not certify a physical 2-core / 4 GiB / HDD system.",
+  "focus_uses_tk_widget": true,
+  "full_run": {
+    "runner_steps": 24,
+    "unit_tests": 124,
+    "native_ui": 21,
+    "seconds": 294.38,
+    "console_lines": 2,
+    "step_log_bytes": 30191,
+    "reviewed_outputs_preserved": true
+  }
+}

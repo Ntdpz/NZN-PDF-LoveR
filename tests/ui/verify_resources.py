@@ -1,6 +1,7 @@
 """Native retained-state, preview lifecycle/budgets and rapid request regression."""
 import json
 from pathlib import Path
+from verification_support import artifact_path
 import sys
 import tempfile
 import time
@@ -64,7 +65,7 @@ def main():
     report={'passed':True,'preview_process_limit':1,'home_preview_processes':0,'request_limit':16,
             'navigation_cycles':20,'hidden_caches_released':True,'retained_selection':True,
             'latest_preview_pixels_match':True,'cleanup':True,'tk_errors':errors}
-    (ROOT/f'docs/resource-verification-{VERSION}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    artifact_path(f'docs/resource-verification-{VERSION}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report))
 
 
