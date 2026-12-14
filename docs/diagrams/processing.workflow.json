@@ -100,7 +100,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "อ่าน event queue",
-      "sublabel": "ภาพ/จัด/เลข/ลายน้ำ:32 · อ่าน≤100",
+      "sublabel": "editor: คิว 32 · poll บน Tk",
       "width": 160
     },
     {
@@ -188,16 +188,16 @@
       "dot": "cyan",
       "title": "การรับไฟล์",
       "items": [
-        "ภาพ PNG/JPG: decodeในworker≤16MP/20MiB",
-        "ลายน้ำบนCropBoxที่หมุน; previewใช้stampเดียว"
+        "ตรวจ PDF และรูป PNG/JPG ใน worker",
+        "editor เก็บพิกัดบนหน้าที่เห็นหลังหมุน/CropBox"
       ]
     },
     {
       "dot": "emerald",
       "title": "รักษาไฟล์เดิม",
       "items": [
-        "native PDF/ฟอร์ม; ไม่ลดคุณภาพ/แปลงทุกหน้า",
-        "PNG alpha previewอ่านกลับเฉพาะหน้าที่ขอ"
+        "editor ส่งออกวัตถุ native และเก็บข้อความเดิม",
+        "ตรวจ PDF ชั่วคราวก่อนเผยแพร่แบบไม่ทับไฟล์"
       ]
     },
     {
@@ -205,7 +205,7 @@
       "title": "จบงานและปิดโปรแกรม",
       "items": [
         "ยกเลิกรอ cleanup; ค่อยคืน busy / loader",
-        "home/destroy ปิด preview; ทิ้งภาพเก่า"
+        "editor คืนภาพเมื่อซ่อนและเก็บวัตถุกับประวัติ"
       ]
     }
   ]

@@ -176,16 +176,16 @@
       "dot": "emerald",
       "title": "เครื่องมือพัฒนา",
       "items": [
-        "119 unit +20 UI; ลายน้ำ/alpha/ไทย/Poppler",
-        "Archify9/9; ตรวจภาพจริงlight/dark"
+        "unit + native UI รวม editor/หมุน/ภาพโปร่งใส",
+        "Archify 9/9 · ตรวจภาพจริง light/dark"
       ]
     },
     {
       "dot": "amber",
       "title": "การแจกโปรแกรม",
       "items": [
-        "9งาน; frozenตรวจลายน้ำข้อความ/ภาพ/ฟอนต์",
-        "ซิงก์Programตรวจhash; repoคงPrivate"
+        "1.15.0 สร้าง EXE, ZIP และ Setup พร้อม License",
+        "ตรวจ editor และแนบซอร์ส PyMuPDF/MuPDF"
       ]
     }
   ]

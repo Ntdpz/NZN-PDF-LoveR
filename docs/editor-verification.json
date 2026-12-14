@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "windows": "10.0.26300",
+  "python": "3.13.17",
+  "pymupdf": "1.28.2",
+  "logical_processors": 24,
+  "logical_processors_available": 24,
+  "workload": "Mapped 920x700 Tk editor at 100%/125%, synthetic 240-page PDF, six overlays and a 480x320 alpha PNG",
+  "results": [
+    {
+      "scaling": 1,
+      "home_private_mib": 64.6,
+      "editor_and_preview_private_mib": 132.21,
+      "private_mib_after_hide": 67.57,
+      "export_main_peak_working_set_mib": 94.4,
+      "220_pointer_events_dispatch_ms": 45.33,
+      "preview_children_visible": 1,
+      "preview_children_home": 0,
+      "preview_payload_max_bytes": 1540323
+    },
+    {
+      "scaling": 1.25,
+      "home_private_mib": 70.17,
+      "editor_and_preview_private_mib": 135.12,
+      "private_mib_after_hide": 71.08,
+      "export_main_peak_working_set_mib": 100.43,
+      "220_pointer_events_dispatch_ms": 41.42,
+      "preview_children_visible": 1,
+      "preview_children_home": 0,
+      "preview_payload_max_bytes": 1540323
+    }
+  ],
+  "preview_matches_saved": true,
+  "source_and_existing_output_preserved": true,
+  "limitations": "Warm development host, single run per scale in one process. Point measurements, not isolated peaks or physical 4 GiB/HDD certification."
+}

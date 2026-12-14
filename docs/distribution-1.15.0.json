@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "version": "1.15.0",
+  "checked_at": "2026-12-14T14:39:14.1436105+07:00",
+  "host": "Windows 11 x64, build 26300",
+  "source_checks": {
+    "unit": 122,
+    "native_ui": 21
+  },
+  "package_checks": {
+    "standalone": {
+      "passed": true,
+      "editor": true,
+      "editor_preview_matches_saved": true,
+      "preview_cleanup": true,
+      "original_unchanged": true
+    },
+    "zip": {
+      "passed": true,
+      "editor": true,
+      "editor_preview_matches_saved": true,
+      "preview_cleanup": true,
+      "original_unchanged": true
+    },
+    "installed": {
+      "passed": true,
+      "editor": true,
+      "editor_preview_matches_saved": true,
+      "preview_cleanup": true,
+      "original_unchanged": true
+    }
+  },
+  "isolated_installer_identity": true,
+  "existing_installation_unchanged": true,
+  "uninstall": "passed",
+  "user_output_preserved": true,
+  "clean_process_path": true,
+  "installer_file_version": "1.15.0.0",
+  "notice_zip_bytes": 70275,
+  "license_checked": "AGPL-3.0-only wheel metadata and license files in the executable, portable ZIP and notice archive",
+  "limits": "Installer smoke uses a separate AppId so the existing installation stays untouched. The host is not a physical 4 GiB/HDD test machine."
+}

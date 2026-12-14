@@ -1,6 +1,9 @@
 PDF LoveR {{VERSION}} — ใช้งานบนเครื่องอื่น
 Windows 10 / 11 แบบ 64-bit · ทำงานออฟไลน์ · ไม่ต้องติดตั้ง Python
 ปลายทางเริ่มต้น: Documents ของผู้ใช้ เปลี่ยนได้จากปุ่มเลือกที่บันทึก
+ซอร์สและสัญญาอนุญาต GNU AGPLv3: https://github.com/Ntdpz/PDF_LoveR/tree/v{{VERSION}}
+ชุดดาวน์โหลดมีซอร์ส PyMuPDF/MuPDF และ License_Notices.zip:
+https://github.com/Ntdpz/PDF_LoveR/releases/tag/v{{VERSION}}
 
 เปิดได้ทันที
   PDF_LoveR_{{VERSION}}.exe
@@ -15,6 +18,11 @@ Windows 10 / 11 แบบ 64-bit · ทำงานออฟไลน์ · ไ�
   PDF_LoveR_{{VERSION}}_Portable.zip
   แตก ZIP ทั้งหมด แล้วเปิด PDF_LoveR_{{VERSION}}.exe ภายในโฟลเดอร์
   เก็บโฟลเดอร์ _internal ไว้ข้าง EXE เสมอ
+
+แก้ไข PDF
+  เปิด PDF > วาดด้วยปากกาสี ไฮไลต์ วาดสี่เหลี่ยม ใส่ข้อความหรือรูป PNG/JPG
+  เลือกวัตถุเพื่อลากย้าย ปรับขนาด หรือลบ และใช้ย้อนกลับหรือทำซ้ำได้
+  กดบันทึก PDF ใหม่เพื่อเก็บต้นฉบับไว้ วัตถุแก้ต่อได้ระหว่างเปิดโปรแกรม
 
 รวม PDF
   เลือกเครื่องมือรวม PDF > เพิ่มอย่างน้อย 2 ไฟล์
@@ -127,4 +135,4 @@ PDF to Image: กดเลือกหน้าข้างแต่ละ PDF �
   ฝังฟอนต์ ไม่ต้องติดตั้ง; ยกเลิกรอnativecall/cleanupก่อนคืนcontrols; ไม่ทับต้นฉบับ/ไฟล์เดิม
   ฟอร์ม/annotationsอาจอยู่เหนือoverlay; ไม่ใช่redactionหรือการป้องกันคัดลอก
   ไม่รับรองลายเซ็นดิจิทัล/PDFscripts ผลตรวจWindows10เครื่องพัฒนาเท่านั้น
-  ยังไม่ตรวจเครื่องจริง4GB/HDD, Windows11หรืออีกเครื่อง; EXE/Installer unsigned; repoPrivate
+  ผลเดิมของลายน้ำยังไม่ครอบคลุมเครื่องจริง 4 GB/HDD ชุดแจก EXE และตัวติดตั้งเป็นไฟล์ unsigned

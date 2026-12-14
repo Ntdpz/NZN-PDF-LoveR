@@ -16,6 +16,12 @@ def render_previews(requests, results):
             return
         client, generation, key = request
         try:
+            editor_request = len(key) > 7 and key[7] == 'editor'
+            if editor_request:
+                from pdf_lover.core.document import signature
+                from pdf_lover.features.editor.service import stamp_page as stamp_edits
+                if signature(key[0]) != key[8]:
+                    raise ValueError("Editor source changed")
             with pymupdf.open(key[0]) as document:
                 page = document[key[3] if len(key) > 3 else 0]
                 if len(key) > 4:
@@ -26,9 +32,11 @@ def render_previews(requests, results):
                 if len(key) > 7 and key[7] == 'watermark':
                     from pdf_lover.features.watermark.service import stamp_page
                     stamp_page(page, key[8])
+                if editor_request:
+                    stamp_edits(page, key[9])
                 width, height = key[5:7] if len(key) > 6 else (224, 144)
                 factor = min(width / page.rect.width, height / page.rect.height)
-                if len(key) > 7 and key[7] == 'watermark':
+                if (len(key) > 7 and key[7] == 'watermark') or (editor_request and key[9]):
                     # Only the requested page crosses the PDF save/read boundary.
                     # PNG alpha rounding must match exported PDF, not cached source pixels.
                     with pymupdf.open() as single:
@@ -39,6 +47,10 @@ def render_previews(requests, results):
                     pix = page.get_pixmap(matrix=pymupdf.Matrix(factor, factor), alpha=False,
                                           colorspace=pymupdf.csRGB)
                 payload = (pix.width, pix.height, pix.samples)
+                if editor_request:
+                    if signature(key[0]) != key[8]:
+                        raise ValueError("Editor source changed during preview")
+                    payload += (factor,)
                 del pix
             results.put((client, generation, key, payload))
         except Exception:

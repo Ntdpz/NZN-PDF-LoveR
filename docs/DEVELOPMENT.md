@@ -90,6 +90,9 @@ TkDnD's native files are included in both builds.
 
 The single EXE extracts its runtime into a temporary directory. The ZIP contains
 the runtime alongside the executable. Inno Setup packages the folder build.
+The build collects the notices of the installed dependencies and includes
+them in each package and `License_Notices.zip`. The 1.15.0 GitHub Release also
+provides the PyMuPDF and MuPDF source archives listed in [Third-party notices](../THIRD_PARTY_NOTICES.md).
 All final files go into `dist/PDF_LoveR_<VERSION>/`; staging uses `build-release*`
 and `build-portable*` separately.
 
@@ -99,16 +102,15 @@ PATH and performs native file drops, conversion, merging, splitting, extraction,
 It then uninstalls and verifies that user-created output survives. Local logs
 are ignored; sanitized records are kept in `docs/`.
 
-Current record: [distribution-1.13.0.json](distribution-1.13.0.json). Tests run on
-Windows 10 x64; a separate Windows 11 machine has not been used. Installers are
-unsigned.
+Current record is [distribution-1.15.0.json](distribution-1.15.0.json). This release
+was tested on a Windows 11 development host. Installers are unsigned.
 
 ## Version and assets
 
 Edit only `pdf_lover/version.py`. Package metadata, UI and Windows filenames read
 that source. `prepare_version.py` generates the Windows metadata and Inno
-version definitions. Current outputs are `PDF_LoveR_1.13.0.exe`,
-`PDF_LoveR_1.13.0_Setup.exe` and `PDF_LoveR_1.13.0_Portable.zip`.
+version definitions. Current outputs are `PDF_LoveR_1.15.0.exe`,
+`PDF_LoveR_1.15.0_Setup.exe` and `PDF_LoveR_1.15.0_Portable.zip`.
 
 Keep binaries, build tools and local logs outside Git. Recompute hashes when
 rebuilding an asset. GitHub Release 1.0.0 remains the older PNG application;

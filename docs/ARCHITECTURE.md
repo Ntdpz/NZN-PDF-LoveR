@@ -29,7 +29,8 @@ PDF_LoveR/
 │   │   ├── organize/               Original page reordering
 │   │   ├── page_numbers/           Numbering and shared vector stamp preview
 │   │   ├── watermark/              Text/image overlays and exact saved-page preview
-│   │   └── delete_pages/           Delete page and headless service
+│   │   ├── delete_pages/           Delete page and headless service
+│   │   └── editor/                 Canvas overlay editing and headless export
 │   └── diagnostics/                Packaged application smoke check
 ├── tests/
 │   ├── unit/                       Engines and extension boundaries
@@ -130,6 +131,9 @@ share one entrypoint. It diverts frozen multiprocessing workers before importing
 Tk. Both PyInstaller specs use `packaging/spec_common.py`, including native
 TkDnD files and package assets. Inno Setup uses generated version definitions.
 The package version and all Windows output filenames come from `version.py`.
+The Windows packages copy the project's AGPLv3 license and the bundled
+components' notices. The distribution also exposes the notices as a separate
+ZIP. Matching PyMuPDF and MuPDF source archives are supplied with release assets.
 
 See [Contributing](../CONTRIBUTING.md) for the extension procedure and
 [Development](DEVELOPMENT.md) for runnable checks and builds.
@@ -158,7 +162,7 @@ failure rolls back only unchanged files created by that job; an incomplete rollb
 is reported with the remaining names. The engine rejects original paths/aliases,
 existing targets and invalid Windows name prefixes. No worker reads Tk variables.
 
-PNG, merge, split, extract-pages, delete-pages, rotate and organize, page-numbers and watermark are ready (9 of 34).
+PNG, merge, split, extract-pages, delete-pages, rotate, organize, page-numbers, watermark and editor are ready in source (10 of 34).
 Password PDFs and general zoom preview and
 document-level attachments/signatures remain outside the page tools' scope.
 See [Split](SPLIT.md) and [Page tools](PAGE_TOOLS.md) for precise behavior.
@@ -432,3 +436,21 @@ Coordinator1/request16/result4/cache12/6MiB เดิม; hidden cleanup; export
 9/34 พร้อมใช้; อีก25รายการอยู่ในแผน · [คู่มือ](WATERMARK.md)
 
 แคช overlay สำหรับ export: ข้อความ≤8 / ภาพ≤2; ปิดทั้งหมดเมื่อสำเร็จ ผิดพลาด หรือยกเลิก.
+
+## PDF Editing · 1.15.0
+
+`features/editor/page.py` stores one document and immutable per-page overlays in
+visible page coordinates. The Canvas draws temporary pointer feedback at most
+once every 16 ms. A release commits one action. Move, resize, delete, undo and redo
+operate on session overlays. The page retains the draft on route changes and
+releases its Tk image, pending generation and pointer timer on hide.
+
+The existing preview coordinator paints only the visible editor page via one
+editor request at a time. Edited previews round-trip only that page, keeping
+alpha blending consistent with the saved PDF. Opening a document, validating
+images and exporting use a single feature worker and a 32-entry event queue.
+`service.py` stamps edits as vector paths, shaped text and images in visible
+CropBox coordinates, preserving original PDF pages. It checks input signatures
+and the staged document before exclusive publication. Cancellation checkpoints
+leave previous output and the original intact. The [editor guide](EDITOR.md)
+lists session, object, pixel and image-byte limits.

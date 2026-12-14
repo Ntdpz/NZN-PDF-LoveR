@@ -57,7 +57,7 @@ TOOLS = (
     Tool("page-numbers", "ใส่หมายเลขหน้า PDF", "edit", "เพิ่มเลขหน้า พร้อมเลือกตำแหน่ง ขนาด สี และรูปแบบ", "text", "number pagination เลขหน้า", True),
     Tool("watermark", "ใส่ลายน้ำ", "edit", "วางข้อความหรือรูปภาพ พร้อมปรับตำแหน่งและความโปร่งใส", "image", "watermark", True),
     Tool("crop", "ครอบตัด PDF", "edit", "เลือกพื้นที่หน้าเอกสาร เพื่อตัดขอบที่ไม่ต้องการ", "crop", "crop margin ขอบ"),
-    Tool("editor", "แก้ไข PDF", "edit", "เพิ่มข้อความ รูปภาพ รูปร่าง และหมายเหตุในเอกสาร", "edit", "edit annotation วาด"),
+    Tool("editor", "แก้ไข PDF", "edit", "วาด ไฮไลต์ ใส่ข้อความ รูปภาพ และสี่เหลี่ยมบนหน้า PDF", "edit", "edit draw highlight วาด ระบายสี", True),
     Tool("forms", "แบบฟอร์ม PDF", "edit", "กรอกและจัดการช่องข้อมูลในแบบฟอร์ม PDF", "table", "form fill กรอก"),
     Tool("unlock", "ปลดล็อก PDF", "security", "นำการป้องกันออกจากเอกสารที่คุณมีสิทธิ์และรหัสผ่าน", "lock", "unlock password รหัสผ่าน", note="ใช้กับเอกสารที่คุณมีสิทธิ์จัดการ และต้องทราบรหัสผ่านที่เอกสารกำหนด"),
     Tool("protect", "ป้องกัน PDF", "security", "ตั้งรหัสผ่านและสิทธิ์การใช้งานของเอกสาร", "lock", "protect encrypt password รหัสผ่าน"),

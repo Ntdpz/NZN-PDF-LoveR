@@ -26,7 +26,8 @@ PAGE_FACTORIES = {tool: LazyPageFactory(f"pdf_lover.features.{feature}.page", pa
                       ("delete-pages", "delete_pages", "DeletePagesPage"), ("rotate", "rotate", "RotatePage"),
                       ("organize", "organize", "OrganizePage"),
                       ("page-numbers", "page_numbers", "PageNumbersPage"),
-                      ("watermark", "watermark", "WatermarkPage"))}
+                      ("watermark", "watermark", "WatermarkPage"),
+                      ("editor", "editor", "EditorPage"))}
 
 
 def validate_registry(factories=PAGE_FACTORIES, tools=TOOLS):

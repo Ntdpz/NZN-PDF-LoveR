@@ -28,8 +28,11 @@ try {
     Copy-Item -LiteralPath ('build-portable-dist\' + $taskAppBase + '.exe') -Destination (Join-Path $taskRelease ($taskAppBase + '.exe'))
     $taskGuide = (Get-Content -LiteralPath 'packaging\README_Distribution.txt' -Raw -Encoding utf8).Replace('{{VERSION}}', $taskVersion)
     $taskGuide | Set-Content -LiteralPath (Join-Path $taskRelease 'README_เริ่มใช้งาน.txt') -Encoding utf8
-    $taskGuide | Set-Content -LiteralPath ('build-release-dist\' + $taskAppBase + '\README_เริ่มใช้งาน.txt') -Encoding utf8
-    Compress-Archive -LiteralPath ('build-release-dist\' + $taskAppBase) -DestinationPath (Join-Path $taskRelease ($taskAppBase + '_Portable.zip')) -CompressionLevel Optimal -Force
+    $taskFolder = Join-Path 'build-release-dist' $taskAppBase
+    $taskGuide | Set-Content -LiteralPath (Join-Path $taskFolder 'README_เริ่มใช้งาน.txt') -Encoding utf8
+    Copy-Item -LiteralPath 'LICENSE', 'THIRD_PARTY_NOTICES.md' -Destination $taskFolder
+    Compress-Archive -LiteralPath (Join-Path $taskFolder '_internal\licenses') -DestinationPath (Join-Path $taskRelease 'License_Notices.zip') -CompressionLevel Optimal -Force
+    Compress-Archive -LiteralPath $taskFolder -DestinationPath (Join-Path $taskRelease ($taskAppBase + '_Portable.zip')) -CompressionLevel Optimal -Force
     & $InnoCompiler '/Qp' (Join-Path $PSScriptRoot 'PDF_to_PNG.iss')
     if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
     $taskHashes = Get-ChildItem -LiteralPath $taskRelease -File | Where-Object { $_.Extension -in '.exe', '.zip' } | Get-FileHash -Algorithm SHA256

@@ -585,10 +585,54 @@ def run(root, app_class, report):
             else:raise AssertionError('Packaged watermark ignored cancellation')
             app.busy=False
             assert hashlib.sha256(app.merge.destination.read_bytes()).hexdigest()==page_tool_source_hash
-            summary.update(watermark_text=True,watermark_image_alpha=True,watermark_preview_matches_saved=True,
-                           activity_indicators='all nine tools',cancellation='nine packaged engines honour token',
-                           file_drop='Windows native callbacks verified for all9 tools')
-            assert not failures,failures
+            summary.update(watermark_text=True,watermark_image_alpha=True,watermark_preview_matches_saved=True)
+            assert app.show_tool('editor')
+            app.active_page.add_paths([app.merge.destination])
+            root.after(100, prepare_editor)
+        except Exception:
+            complete({'passed':False,'errors':failures+[traceback.format_exc()]})
+
+    def prepare_editor(reading_image=False):
+        page = app.active_page
+        if app.busy:
+            root.after(100, prepare_editor, reading_image)
+            return
+        try:
+            from pdf_lover.features.editor.service import Overlay
+            assert page.info, page.status.get()
+            if page.image_info is None:
+                assert not reading_image, page.status.get()
+                page.add_image(folder/'watermark-alpha.png')
+                root.after(100, prepare_editor, True)
+                return
+            page._change((
+                Overlay('text', ((.08, .06), (.91, .29)), text='ไทย EDITOR'),
+                Overlay('pen', ((.08, .40), (.9, .40)), '#fd00b1', 4),
+                Overlay('image', ((.08, .55), (.38, .95)), image=page.image_info),
+            ))
+            page.save_to(folder/'editor.pdf')
+            root.after(100, finish_editor)
+        except Exception:
+            complete({'passed':False,'errors':failures+[traceback.format_exc()]})
+
+    def finish_editor():
+        page = app.active_page
+        if app.busy or (page.displayed != page._key() and page.failed_key is None):
+            root.after(100, finish_editor)
+            return
+        try:
+            from PIL import ImageTk
+            assert page.photo and page.displayed == page._key(), page.status.get()
+            with pymupdf.open(folder/'editor.pdf') as doc:
+                assert len(doc) == page.info.page_count
+                assert 'EDITOR' in doc[0].get_text() and doc[0].get_images()[0][1] > 0
+                factor = page.factor
+                pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(factor, factor), alpha=False)
+                assert ImageTk.getimage(page.photo).convert('RGB').tobytes() == pix.samples
+            assert hashlib.sha256(app.merge.destination.read_bytes()).hexdigest() == page_tool_source_hash
+            assert app.show_home() and page.photo is None and app.preview_coordinator.process is None
+            summary.update(editor=True, editor_preview_matches_saved=True)
+            assert not failures, failures
             complete(summary)
         except Exception:
             complete({'passed':False,'errors':failures+[traceback.format_exc()]})
