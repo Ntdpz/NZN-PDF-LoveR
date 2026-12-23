@@ -1,7 +1,18 @@
 """Shared native document icon vocabulary."""
+from pathlib import Path
+
 import customtkinter as ctk
 from PIL import Image, ImageDraw
 from pdf_lover.ui.theme import COLORS as C
+
+APP_ICON = Path(__file__).resolve().parents[1] / "assets" / "pdf_to_png.ico"
+
+
+def app_logo():
+    """Use the same artwork as the Windows window and executable icons."""
+    with Image.open(APP_ICON) as icon:
+        image = icon.ico.getimage((96, 96)).convert("RGBA")
+    return ctk.CTkImage(light_image=image, dark_image=image, size=(44, 44))
 
 
 def document_icon(size=48, color="accent"):

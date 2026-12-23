@@ -1,9 +1,10 @@
 PDF LoveR {{VERSION}} — ใช้งานบนเครื่องอื่น
 Windows 10 / 11 แบบ 64-bit · ทำงานออฟไลน์ · ไม่ต้องติดตั้ง Python
+โลโก้ประจำแอปเป็นรูปนกฮูกสีม่วงถือเอกสาร PDF ทั้งในหน้าแรกและไอคอน Windows
 ปลายทางเริ่มต้น: Documents ของผู้ใช้ เปลี่ยนได้จากปุ่มเลือกที่บันทึก
-ซอร์สและสัญญาอนุญาต GNU AGPLv3: https://github.com/Ntdpz/PDF_LoveR/tree/v{{VERSION}}
+ซอร์สและสัญญาอนุญาต GNU AGPLv3: https://github.com/Ntdpz/NZN-PDF-LoveR/tree/v{{VERSION}}
 ชุดดาวน์โหลดมีซอร์ส PyMuPDF/MuPDF และ License_Notices.zip:
-https://github.com/Ntdpz/PDF_LoveR/releases/tag/v{{VERSION}}
+https://github.com/Ntdpz/NZN-PDF-LoveR/releases/tag/v{{VERSION}}
 
 เปิดได้ทันที
   PDF_LoveR_{{VERSION}}.exe

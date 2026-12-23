@@ -1,10 +1,10 @@
 """Application shell: navigation, shared job lock and event dispatch."""
-from pathlib import Path
 import customtkinter as ctk
 from pdf_lover.catalog import TOOLS
 from pdf_lover.features.registry import PAGE_FACTORIES, validate_registry
 from pdf_lover.platform.file_drop import FileDrop
 from pdf_lover.ui.controls import UIControls
+from pdf_lover.ui.icons import APP_ICON
 from pdf_lover.ui.pdf_previews import PreviewCoordinator
 from pdf_lover.ui.theme import COLORS as C
 from pdf_lover.version import VERSION
@@ -19,9 +19,8 @@ class App(UIControls):
         self.closed = False
         self.event_timer = None
         root.title(f"PDF LoveR {VERSION} · เครื่องมือ PDF")
-        icon = Path(__file__).resolve().parent / "assets" / "pdf_to_png.ico"
-        if icon.exists():
-            root.iconbitmap(str(icon))
+        if APP_ICON.exists():
+            root.iconbitmap(str(APP_ICON))
         root.geometry("1080x780")
         root.minsize(920, 700)
         root.configure(fg_color=C["paper"])

@@ -1,16 +1,16 @@
 # PDF LoveR
 
-<img src="docs/images/nzn-icon.png" alt="PDF LoveR logo" width="96" height="96">
+<img src="docs/images/nzn-icon.png" alt="NZN owl mascot holding a PDF" width="96" height="96">
 
 PDF LoveR is a free, open-source Windows app for editing, organizing, and converting PDFs. It processes documents locally and works offline.
 
-[Download for Windows](https://github.com/Ntdpz/PDF_LoveR/releases/latest) · [Report a bug or request a feature](https://github.com/Ntdpz/PDF_LoveR/issues) · [Contribute](CONTRIBUTING.md)
+[Download for Windows](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest) · [Report a bug or request a feature](https://github.com/Ntdpz/NZN-PDF-LoveR/issues) · [Contribute](CONTRIBUTING.md)
 
-![PDF LoveR home screen with the NZN violet theme](docs/images/nzn-home.png)
+![PDF LoveR home screen with the NZN owl mascot in the header](docs/images/nzn-home.png)
 
 ## Download and use
 
-Download a build for 64-bit Windows 10 or 11 from [GitHub Releases](https://github.com/Ntdpz/PDF_LoveR/releases/latest). The downloads include the Python runtime.
+Download a build for 64-bit Windows 10 or 11 from [GitHub Releases](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest). The downloads include the Python runtime.
 
 | Download | How to run it |
 | --- | --- |
@@ -42,8 +42,8 @@ OCR and password-protected PDFs are currently unsupported. Prebuilt downloads ar
 On Windows, install Git and Python 3.13 with Tcl/Tk 8.6. Run the following in PowerShell.
 
 ```powershell
-git clone https://github.com/Ntdpz/PDF_LoveR.git
-cd PDF_LoveR
+git clone https://github.com/Ntdpz/NZN-PDF-LoveR.git
+cd NZN-PDF-LoveR
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
@@ -56,7 +56,7 @@ The desktop UI uses CustomTkinter, PDF processing uses PyMuPDF, image handling u
 
 Bug reports, feature requests, documentation improvements, and patches are welcome.
 
-- For a bug report, include the PDF LoveR version, your Windows version, steps to reproduce, and the expected and actual results. Attach a sample PDF only if you can share it publicly. [Open an issue](https://github.com/Ntdpz/PDF_LoveR/issues).
+- For a bug report, include the PDF LoveR version, your Windows version, steps to reproduce, and the expected and actual results. Attach a sample PDF only if you can share it publicly. [Open an issue](https://github.com/Ntdpz/NZN-PDF-LoveR/issues).
 - For a feature request, describe the PDF task you want to complete and what gets in the way today. Browse the [task list](TASKS.md) for planned work.
 - For a pull request, summarize the change and include your verification results. Follow the [contributor guide](CONTRIBUTING.md) for code, tests, and documentation.
 

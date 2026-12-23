@@ -5,11 +5,9 @@ import tkinter as tk
 import customtkinter as ctk
 
 from pdf_lover.catalog import CATEGORIES, TOOLS, find_tools
-from pdf_lover.version import VERSION
+from pdf_lover.ui.icons import app_logo, tool_icon
 from pdf_lover.ui.theme import COLORS as C, FONTS, RADIUS, SPACE as S
-
-
-from pdf_lover.ui.icons import tool_icon
+from pdf_lover.version import VERSION
 
 
 class HomePage(ctk.CTkFrame):
@@ -36,12 +34,22 @@ class HomePage(ctk.CTkFrame):
 
     def _build_sidebar(self):
         # Full-width identity bar replaces the catalogue sidebar.
-        self.sidebar=ctk.CTkFrame(self,fg_color=C['graphite'],corner_radius=0)
-        self.sidebar.grid(row=0,column=0,sticky='ew');self.sidebar.grid_columnconfigure(1,weight=1)
-        self.label(self.sidebar,'PDF LoveR',font=self.app.font_title,color='accent-ink').grid(row=0,column=0,padx=S['xl'],pady=S['lg'])
-        self.label(self.sidebar,'โต๊ะทำงานเอกสาร',font=self.app.font_body,color='graphite-muted').grid(row=0,column=1,sticky='w')
-        self.label(self.sidebar,f'ออฟไลน์ · v{VERSION}',font=self.app.font_small,color='graphite-muted').grid(row=0,column=2,padx=S['xl'])
-        self.nav_buttons={}
+        self.sidebar = ctk.CTkFrame(self, fg_color=C["graphite"], corner_radius=0)
+        self.sidebar.grid(row=0, column=0, sticky="ew")
+        self.sidebar.grid_columnconfigure(2, weight=1)
+        self.label(self.sidebar, "", image=app_logo()).grid(
+            row=0, column=0, padx=(S["xl"], S["sm"]), pady=S["xs"]
+        )
+        self.label(self.sidebar, "PDF LoveR", font=self.app.font_title, color="accent-ink").grid(
+            row=0, column=1, padx=(0, S["xl"]), pady=S["lg"]
+        )
+        self.label(self.sidebar, "โต๊ะทำงานเอกสาร", font=self.app.font_body, color="graphite-muted").grid(
+            row=0, column=2, sticky="w"
+        )
+        self.label(self.sidebar, f"ออฟไลน์ · v{VERSION}", font=self.app.font_small, color="graphite-muted").grid(
+            row=0, column=3, padx=S["xl"]
+        )
+        self.nav_buttons = {}
 
     def _choose_documents(self):
         if self.app.show_tool('merge'):self.app.merge.add_files()

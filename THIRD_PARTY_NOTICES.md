@@ -2,7 +2,7 @@
 
 PDF LoveR source code is provided under the [GNU Affero General Public License, version 3](LICENSE). Bundled third-party components retain their own notices and license terms.
 
-The 1.15.0 Windows release includes PyMuPDF and MuPDF 1.28.2 under GNU AGPLv3. The [release](https://github.com/Ntdpz/PDF_LoveR/releases/tag/v1.15.0) provides the corresponding source as separate downloads, `pymupdf-1.28.2.tar.gz` and `mupdf-1.28.2-source.tar.gz`. The PyMuPDF source archive contains the upstream build scripts. [PDF LoveR source and build scripts](https://github.com/Ntdpz/PDF_LoveR/tree/v1.15.0) are available at the release tag.
+The 1.15.1 Windows release includes PyMuPDF and MuPDF 1.28.2 under GNU AGPLv3. The [release](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/tag/v1.15.1) provides the corresponding source as separate downloads, `pymupdf-1.28.2.tar.gz` and `mupdf-1.28.2-source.tar.gz`. The PyMuPDF source archive contains the upstream build scripts. [PDF LoveR source and build scripts](https://github.com/Ntdpz/NZN-PDF-LoveR/tree/v1.15.1) are available at the release tag.
 
 | Component bundled in the Windows release | Upstream project |
 | --- | --- |
