@@ -1,12 +1,12 @@
 # PDF LoveR
 
-<img src="docs/images/nzn-icon.png" alt="NZN owl mascot holding a PDF" width="96" height="96">
+<img src="docs/images/nzn-owl-logo.png" alt="NZN owl mascot holding a PDF" width="96" height="96">
 
 PDF LoveR is a free, open-source Windows app for editing, organizing, and converting PDFs. It processes documents locally and works offline.
 
 [Download for Windows](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest) · [Report a bug or request a feature](https://github.com/Ntdpz/NZN-PDF-LoveR/issues) · [Contribute](CONTRIBUTING.md)
 
-![PDF LoveR home screen with the NZN owl mascot in the header](docs/images/nzn-home.png)
+![PDF LoveR home screen with the NZN owl mascot in the header](docs/images/nzn-owl-home.png)
 
 ## Download and use
 
