@@ -52,7 +52,7 @@
    ตรวจ browser ที่ 1440×900, 1600×1000, 1920×1080 และ 2048×1320
 4. ตรวจภาพ light/dark จริง ถ้าต้องแก้ ให้แก้ JSON แล้ว validate/deliver ใหม่;
    ห้ามแก้ HTML ที่สร้างแล้วด้วยมือ
-5. รัน `python scripts/check.py` ดูผลสรุปและ log ใน `build-verification/checks/`
+5. รัน `cargo run --quiet --locked --release` ดูผลสรุปและ log ใน `build-verification/checks/`
    แล้ว stage source, JSON, HTML, receipts และ manifest พร้อมกัน
 6. `python scripts/update_diagrams.py --check --staged` ต้องผ่านก่อน commit
 
@@ -67,7 +67,7 @@ hook ไม่ได้แปลความหมายจากโค้ดใ
 
 เรียก `python scripts/install_hooks.py` หนึ่งครั้งต่อ checkout จะติดตั้ง pre-commit
 โดยไม่ทับ hook อื่น Git hook ตรวจ **staged index** จึงจับกรณีที่แก้แผนภาพแล้วลืม stage ได้
-กติกาสำหรับ agent อยู่ใน `AGENTS.md`; fresh clone ต้องติดตั้ง hook ใหม่
+ดูขั้นตอนสำหรับ checkout ใหม่ใน [Contributing](../CONTRIBUTING.md)
 
 ## หลักฐานและไฟล์ชั่วคราว
 

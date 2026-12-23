@@ -37,16 +37,22 @@ flow, and [Contributing](../CONTRIBUTING.md) before adding a feature.
 
 ## Verify source changes
 
+Install the Rust toolchain and Cargo for the source checker. Activate the
+project's Python environment for the existing engine and Tk suites.
+
 ```powershell
-python scripts/check.py
-python scripts/check.py --unit-only
-python scripts/check.py --ui editor rotate
+cargo run --quiet --locked --release
+cargo run --quiet --locked --release -- --unit-only
+cargo run --quiet --locked --release -- --ui editor rotate
+cargo test --locked
 ```
 
-The default runs the diagram and low-spec guards, unit tests and Windows UI
-checks sequentially. Use `--unit-only` for guards and unit tests, or `--ui`
-with case names to run those UI checks alone. Put Poppler's `pdftoppm`,
-`pdffonts` and `pdftotext` on PATH for the full suite.
+The default runs the diagram and low-spec guards, Python unit tests and Windows
+UI checks sequentially. Arguments after Cargo's `--` go to the runner. Select
+the interpreter with `--python PATH` or `PDF_LOVER_PYTHON` when needed.
+`cargo test --locked` checks the Rust runner. The older `python scripts/check.py`
+command forwards to the same Rust binary. Put Poppler's `pdftoppm`, `pdffonts`
+and `pdftotext` on PATH for the full suite.
 
 Each run prints a short result and writes one log per step and a `summary.json`
 under `build-verification/checks/`. It stops at the first failed check,
@@ -95,7 +101,7 @@ python -m pip install -e '.[build]'
 Use PowerShell 7 for distribution verification. `packaging/spec_common.py`
 provides the shared analysis options; `folder.spec` and `portable.spec` select
 folder and standalone packaging. The assets are packaged under `pdf_lover/assets/`.
-TkDnD's native files are included in both builds.
+Both builds package the Windows TkDnD files.
 
 The single EXE extracts its runtime into a temporary directory. The ZIP contains
 the runtime alongside the executable. Inno Setup packages the folder build.
@@ -138,8 +144,8 @@ test machine rather than every document or PC.
 
 Split evidence: [split-verification.json](split-verification.json). The suite now has 79 unit tests and thirteen sequential native UI checks.
 
-Low-spec policy and the staged evidence guard are documented in AGENTS.md and
-[Contributing](../CONTRIBUTING.md). Reproduce source memory measurements with
+See [Contributing](../CONTRIBUTING.md) for the low-spec review and staged
+evidence guard. Reproduce source memory measurements with
 `python scripts/benchmark_resources.py --runs 5 --report <path.json>` and PNG
 peak comparison with `python scripts/benchmark_png_memory.py --runs 5 --report <path.json>`.
 Review hardware/workload limitations before interpreting results; no physical

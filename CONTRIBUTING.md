@@ -13,7 +13,7 @@ Set up the source environment and verification tools as described in
 5. Register the page factory in `pdf_lover/features/registry.py` and update the corresponding catalogue entry in `pdf_lover/catalog.py`. Registry validation rejects missing pages, duplicate IDs and ready-state mismatches.
 6. Add engine checks under `tests/unit/` and native interaction checks under `tests/ui/`. Check output fidelity, invalid inputs, existing-file safety and cancellation where relevant.
 7. Update the affected Archify JSON and architecture documentation following [Diagram maintenance](docs/DIAGRAMS.md). Run `python scripts/update_diagrams.py --visual-check` and inspect the browser screenshots.
-8. Run `python scripts/check.py`, update user-facing capability/limitation documentation, and verify the packaged EXE, ZIP and installer after building. Stage the refreshed diagrams/manifest together with code.
+8. Run `cargo run --quiet --locked --release` in the project Python environment, update user-facing capability and limitation documentation, and verify the packaged EXE, ZIP and installer after building. Stage the refreshed diagrams and manifest with code.
 
 The shell dispatches keyboard shortcuts, file drops and queued events through
 the registered page. Pages are created on first use and retained. Avoid loading

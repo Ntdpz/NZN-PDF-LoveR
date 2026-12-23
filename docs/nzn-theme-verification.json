@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "host": "Windows 11 x64 build 26300, Intel Core Ultra 9 275HX (24 logical processors), approximately 63.43 GiB RAM, NVMe SSD",
+  "workload": "Native Home interactions and three-page PDF-to-image conversion with one corrupt queued document, plus shared color contrast review on the Cobalt baseline and NZN theme.",
+  "native_checks": [
+    {
+      "name": "ui-png",
+      "seconds": 9.56
+    },
+    {
+      "name": "ui-home",
+      "seconds": 14.1
+    }
+  ],
+  "theme_source_bytes": {
+    "before": 3069,
+    "after": 3079
+  },
+  "palette_entries": {
+    "before": 17,
+    "after": 17
+  },
+  "contrast_ratios": {
+    "ink/paper": {
+      "before": 14.27,
+      "after": 14.28,
+      "minimum": 4.5
+    },
+    "muted/paper": {
+      "before": 5.62,
+      "after": 5.98,
+      "minimum": 4.5
+    },
+    "muted/surface": {
+      "before": 6.32,
+      "after": 6.75,
+      "minimum": 4.5
+    },
+    "accent-ink/accent": {
+      "before": 5.57,
+      "after": 5.61,
+      "minimum": 4.5
+    },
+    "accent-ink/accent-hover": {
+      "before": 7.2,
+      "after": 7.65,
+      "minimum": 4.5
+    },
+    "accent-ink/accent-pressed": {
+      "before": 9.25,
+      "after": 9.59,
+      "minimum": 4.5
+    },
+    "graphite-muted/graphite": {
+      "before": 8.42,
+      "after": 9.56,
+      "minimum": 4.5
+    },
+    "accent-ink/graphite": {
+      "before": 16.06,
+      "after": 18.47,
+      "minimum": 4.5
+    },
+    "success/surface": {
+      "before": 7.8,
+      "after": 7.77,
+      "minimum": 4.5
+    },
+    "error/surface": {
+      "before": 6.93,
+      "after": 6.9,
+      "minimum": 4.5
+    },
+    "focus/accent": {
+      "before": 3.37,
+      "after": 3.51,
+      "minimum": 3
+    }
+  },
+  "visual_review": "Inspected native Home and PDF-to-image queue screenshots. Checked headings, buttons, labels, controls and keyboard focus. Inspected all three Archify diagrams in light and dark mode at 1440 by 900.",
+  "limitations": "Native cases are functional smoke checks. No paired CPU, memory or cold-start timing measurements and no physical 2-core, 4 GiB, HDD system."
+}

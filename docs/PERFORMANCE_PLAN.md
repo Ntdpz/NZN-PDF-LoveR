@@ -99,7 +99,7 @@ Private memory อ่านจาก Windows `PROCESS_MEMORY_COUNTERS_EX.Private
 - ตรวจอย่างน้อยเครื่อง 2 คอร์/4 GB/HDD, 8 GB/SSD และเครื่องพัฒนาที่แรงกว่า บน Windows 10/11 ตามเครื่องที่หาได้
 - การจำกัด CPU บนเครื่องพัฒนาใช้ค้นหา regression ได้ แต่ไม่แทนการทดสอบ RAM 4 GB, paging และ HDD จริง
 - ใช้ EXE, ZIP และ installer ด้วยบัญชีผู้ใช้ทั่วไปบนเครื่องไม่มี Python; ตรวจชื่อไทย/ช่องว่าง/125% scaling
-- รัน `python scripts/check.py`, engine/native UI, benchmark, output fidelity และชุดแจกหลัง build
+- รัน `cargo run --quiet --locked --release` สำหรับ engine และ native UI แล้วตรวจ benchmark คุณภาพผลลัพธ์ และชุดแจกตามขอบเขตที่เปลี่ยน
 - ตรวจ PDF page order/count/rotation, links/forms/annotations/bookmarks ตามความสามารถแต่ละเครื่องมือ; PNG เปรียบเทียบ dimensions/pixels ด้วย DPI เดิม
 - ตรวจ source hash, no-overwrite, publication race, failure/rollback, worker crash, rapid navigation และ close cleanup
 - อัปเดต architecture, Archify JSON/HTML/หลักฐานตาม AGENTS; ตั้ง version เมื่อส่งรุ่นที่ปรับจริง เก็บใน `dist/PDF_LoveR_<VERSION>/`

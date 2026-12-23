@@ -56,7 +56,7 @@
       "id": "tests",
       "type": "security",
       "label": "ตรวจโค้ดและ freshness",
-      "sublabel": "check.py · staged evidence hook",
+      "sublabel": "Rust runner · staged evidence hook",
       "pos": [
         940,
         190
@@ -176,7 +176,7 @@
       "dot": "emerald",
       "title": "เครื่องมือพัฒนา",
       "items": [
-        "check.py สรุป unit และ UI พร้อม log/JSON",
+        "Cargo รันเทสต์ Python ตามลำดับและเก็บ log",
         "Archify 9/9 · ตรวจภาพจริง light/dark"
       ]
     },
@@ -184,7 +184,7 @@
       "dot": "amber",
       "title": "การแจกโปรแกรม",
       "items": [
-        "1.15.0 สร้าง EXE, ZIP และ Setup พร้อม License",
+        "EXE, ZIP และ Setup ใช้ TkDnD สำหรับ Windows",
         "ตรวจ editor และแนบซอร์ส PyMuPDF/MuPDF"
       ]
     }

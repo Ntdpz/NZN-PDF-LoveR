@@ -35,7 +35,7 @@ PDF_LoveR/
 ├── tests/
 │   ├── unit/                       Engines and extension boundaries
 │   └── ui/                         Native Windows behavior and performance
-├── scripts/check.py                Sequential verification with local logs and JSON summary
+├── scripts/check.rs                Rust verification runner with local logs and JSON summary
 ├── packaging/                      Shared specs, build, installer, verification
 ├── docs/                           Product guides and verified results
 └── dist/PDF_LoveR_<VERSION>/        Local generated distribution (ignored)
@@ -95,6 +95,10 @@ not import feature pages. Windows integration calls the shell's public
 `accept_paths()` interface rather than reaching into individual queues.
 The registry validates that ready catalogue IDs exactly match executable pages.
 
+The catalogue and feature pages share OKLCH color tokens in `ui/theme.py`.
+Tk uses the converted sRGB palette for navy headers, violet controls and pale
+lavender workspaces. PDF colors come from document content and tool settings.
+
 ## Work and lifecycle
 
 The main thread owns Tk. Feature workers send queue events; the shell polls
@@ -128,17 +132,18 @@ resume after release. The drag behavior and caches are preserved when sharing th
 
 `python -m pdf_lover`, `python main.py` and the installed `pdf-lover` command
 share one entrypoint. It diverts frozen multiprocessing workers before importing
-Tk. Both PyInstaller specs use `packaging/spec_common.py`, including native
-TkDnD files and package assets. Inno Setup uses generated version definitions.
+Tk. Both PyInstaller specs use `packaging/spec_common.py` to include Windows
+TkDnD libraries and package assets. Inno Setup uses generated version definitions.
 The package version and all Windows output filenames come from `version.py`.
 The Windows packages copy the project's AGPLv3 license and the bundled
 components' notices. The distribution also exposes the notices as a separate
 ZIP. Matching PyMuPDF and MuPDF source archives are supplied with release assets.
 
-The source checker runs guards, unit tests and native UI scripts in order.
-Its subprocesses stream to per-step files. The console shows the result and
-a bounded tail on failure. UI reports and captures use the run's artifact
-directory, preserving reviewed files in the checkout.
+The Rust source checker runs Python guards, engine unit tests and native UI
+scripts in order. Its subprocesses stream to per-step files. The console shows
+the result and a bounded tail on failure. UI reports and captures use the run's
+artifact directory, preserving reviewed files in the checkout. Cargo builds
+the checker for developers, separately from the Windows application packages.
 
 See [Contributing](../CONTRIBUTING.md) for the extension procedure and
 [Development](DEVELOPMENT.md) for runnable checks and builds.

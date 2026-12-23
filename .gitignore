@@ -10,6 +10,7 @@ venv/
 # Built executables are distributed through GitHub Releases.
 dist/
 build*/
+/target/
 .build-tools/
 *.egg-info/
 

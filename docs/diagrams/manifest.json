@@ -2,17 +2,18 @@
   "schema_version": 1,
   "source_files": {
     ".githooks/pre-commit": "0a114d26a992729d568c080400e47a4d36a0ab557bd90257a3acf43c0be3383a",
-    "AGENTS.md": "558d27fed3974f96355c44e57d0dbcc8988ac5c6fd63c51e8c58e2943da3db42",
-    "CONTRIBUTING.md": "015ddba8468452ca98ec2c46b23848eb12959805562c8837911ce2318c50fc97",
-    "docs/ARCHITECTURE.md": "4413bccd36849498900dd03345cba9bf3e4bad85c6c84f890d3b14bdd864e62e",
-    "docs/DIAGRAMS.md": "b3381dea6c7f9216570b4ae164ab75feb0830d0afce38bec9f094b11a5bda248",
+    "CONTRIBUTING.md": "04caa907440bd5ecfc2f562adf4f0c7004ecb83e10cddda1b30103e926e93031",
+    "Cargo.lock": "fd84fb3034ea5677909d1c4e37bde0e493ae9f3a99f74d86ecfafecc8cabd1d0",
+    "Cargo.toml": "2a2141f36c452f9e621acf2ed0bc07128f0b92958b6a88a61671242568aa6904",
+    "docs/ARCHITECTURE.md": "389d0789541e2b916b06838e10a8dfba465e5cd57783ad2c575dff10645c5caf",
+    "docs/DIAGRAMS.md": "5e3bd1c6e63653c6d31d78f0c6c1d3ab563911a0ed5fd3ad6dff744be09cc753",
     "main.py": "f9930803372107e6bcb6ee64bc1cbae518ccb9221adfc34e8dce74de2d0fd1b0",
     "packaging/PDF_to_PNG.iss": "26cb2ccc0b932ac690e46ee912f71d7274d38cd1b67c16722d127ab319d50ecb",
     "packaging/build_release.ps1": "270ba4a16a0f4f0c8f340bfc2e8b78ca30b3a7ac40a1ec3112de90809ec577fe",
     "packaging/folder.spec": "83348bdf6cea0f790e1a717a59f495cae359b31b59c3b3f8f3c043a01dc01b64",
     "packaging/portable.spec": "a4e6a7bbe5fb09275af6b095c12e66f1aed6a410987fac3f4d36d3947fcc8648",
     "packaging/prepare_version.py": "9a9d44f8f408b15d8762847778db16b595b09132d6781426bafa5f935edbbf64",
-    "packaging/spec_common.py": "3fa1d0d61e26c8e0bd3a289fb9008b063c6741095650c582e9b03bd4571eb314",
+    "packaging/spec_common.py": "ab87ae5897d5d30f8b479538dc7da9c3414071fbe00e285eeb42c991669b2610",
     "packaging/verify_distribution.ps1": "71d91cbdfb3e171630c8038266b04cdc71a97a3045c71df6c12c7228d6333c22",
     "packaging/version.iss": "ad2e219b5d85037249313f33d680d760751300a18ed31bcf0672d9073399dad6",
     "pdf_lover/__init__.py": "c1c4a7512266b8c4581b3b4780643c1b66028a4db7f3ab2e2eb9c95d7a730b25",
@@ -78,7 +79,7 @@
     "pdf_lover/ui/page_preview.py": "d9f5791d96f0f3714200fe3227783f716c35fdb96134ce7f4880cd824601d96c",
     "pdf_lover/ui/page_selector.py": "1abfd2c12d5aca763ea51b30ebfc11a6b945bdff693c802d6c38480fb16da777",
     "pdf_lover/ui/pdf_previews.py": "0bd6e9a5b783ce0fc69a38616c79e7af2a20ee43346ec7891cb1cb6e43a7bd7e",
-    "pdf_lover/ui/theme.py": "0dbdb1aea9488d6229c1e2a6547f7ab043219881e850f6500862389c733986ff",
+    "pdf_lover/ui/theme.py": "af92644a4a4b9b737ceca5bd34f10c65aa53e2410219a1ec001bb10bcb8a3f3b",
     "pdf_lover/ui/tooltip.py": "5d6fc214e697a809c37c0f3b9c929ce9cd96b08dd5966a996d066f67cb4a4c07",
     "pdf_lover/ui/workbench.py": "ad886dead38a6f9fb0301ae5e211f5b774069346e6790c532bd3b9a6356bdee6",
     "pdf_lover/version.py": "cfc42ac2a8beb846ebfdee33fa8069d21f0f4b2379599bade0c9916e2879e241",
@@ -90,11 +91,13 @@
     "scripts/benchmark_png_memory.py": "154165dd33a0a19ead2c4ad2776d713b7e76f461e45530b7b289ea959a68d04e",
     "scripts/benchmark_resources.py": "0c87d87cc93b9a54eab60a555a23be4fdf1234cd3c11974227ae139816889349",
     "scripts/benchmark_watermark.py": "1771f7bb99d1b63d4ee0e54e1bf6fbc97028533339c96b5029c992f74c5eb483",
-    "scripts/check.py": "647daf68993dc50528a04252266d1e5f97ee7ea23f13a15c3b0fe5459d899f38",
+    "scripts/check.py": "5bdfcc34f1402c90b9f7c663d4ebb140a40f1e991749c04306beb9e6f2ae9a67",
+    "scripts/check.rs": "657768c39a498da48ae5a9320b56eeb104fd6017282b9dd182dbcabe5c8df01c",
     "scripts/check_low_spec.py": "528757e3439aec1e213a154b4c61c5a115996de66b78147623ada9eecb271705",
+    "scripts/check_tests.rs": "85a4b087923aa6e6381e7855b10e7ef5a3345fa9a5d0cfd8fbd219d15f8fad86",
     "scripts/clean_workspace.py": "e161140ac0b97f4894e75305dffc24599695195d92b9bcca1b8b571541ebeecd",
     "scripts/install_hooks.py": "49d0a118b0bd878dd106de475550e4cc5d2166a290ffabc5fdc9e37b663471e6",
-    "scripts/update_diagrams.py": "3149059eff6ba1cf78f15c24243f9caa3fcd6c7e9ce11f40b0093401a5fa3cd8",
+    "scripts/update_diagrams.py": "9d71177a9985efb2585f1995fabd9c6da8b1c84eb7e18b6ca126271d2d3ed707",
     "tests/__init__.py": "d1e23beb897d9074ef7684ca1b4266fae62c41cb9afcd49eced7618db4cf50c5",
     "tests/ui/__init__.py": "d1e23beb897d9074ef7684ca1b4266fae62c41cb9afcd49eced7618db4cf50c5",
     "tests/ui/verification_support.py": "d9497af88750de86af863397526e5dce932f04cacf30630fdccb386f267439b4",
@@ -122,7 +125,6 @@
     "tests/unit/__init__.py": "d1e23beb897d9074ef7684ca1b4266fae62c41cb9afcd49eced7618db4cf50c5",
     "tests/unit/test_architecture.py": "efd9158092bd4e65e4f333fb2f91023a0aba913621cc4fd952ee410b39ed6249",
     "tests/unit/test_cancellation.py": "e2f9101c7eab473ff5adfe87fce4cba24287cf5475738556dd85435a6500e95b",
-    "tests/unit/test_check_runner.py": "00e88ad240a0bedea54a17750345f3c84f5f94ce883223930814a24b6ecd0156",
     "tests/unit/test_diagram_guard.py": "9eef074f951e4862d0db68392ffd86a2a027d15fc138707409fc86d2c26aae5d",
     "tests/unit/test_editor.py": "fb6d48796fee31cc13fd484e058ce04478f86a7c8f61d0ee3e5f32147e33e52b",
     "tests/unit/test_low_spec.py": "e4d79e45f36633ae6658d103311b2c243eef2827cc377ab13117eacf7475019e",
@@ -142,15 +144,15 @@
       "type": "architecture",
       "specification": {
         "path": "docs/diagrams/application.architecture.json",
-        "canonical_sha256": "d1d06d8f8d20b292ba85739512d56547962f6d43f4afde5893b614e1ac8b5958",
-        "sha256": "d1d06d8f8d20b292ba85739512d56547962f6d43f4afde5893b614e1ac8b5958",
-        "bytes": 6111
+        "canonical_sha256": "5a58c90d090125ba59e76041063aa69471f38f08e2e6c37d340f26f06cb3056e",
+        "sha256": "5a58c90d090125ba59e76041063aa69471f38f08e2e6c37d340f26f06cb3056e",
+        "bytes": 6106
       },
       "artifact": {
         "path": "docs/diagrams/application.html",
-        "canonical_sha256": "fa6a40e6248a6c99581bd4379d03004b30a3d1827be4afafe4b9133ba89c867b",
-        "sha256": "fa6a40e6248a6c99581bd4379d03004b30a3d1827be4afafe4b9133ba89c867b",
-        "bytes": 815152
+        "canonical_sha256": "d0bf4e57a929ab4d39c5782c8486e765ea81f9338bcdcad0c8f2925fb40b7310",
+        "sha256": "d0bf4e57a929ab4d39c5782c8486e765ea81f9338bcdcad0c8f2925fb40b7310",
+        "bytes": 815141
       }
     },
     {
@@ -174,15 +176,15 @@
       "type": "architecture",
       "specification": {
         "path": "docs/diagrams/maintenance.architecture.json",
-        "canonical_sha256": "8c4fc0698dbb7c15eba35f7babca6da70e59d801f22d20fe0629ec192d193dec",
-        "sha256": "8c4fc0698dbb7c15eba35f7babca6da70e59d801f22d20fe0629ec192d193dec",
-        "bytes": 4119
+        "canonical_sha256": "677a210f34fdb515f09ed722df13168a638ee75615df11db69a1e955addbc3ae",
+        "sha256": "677a210f34fdb515f09ed722df13168a638ee75615df11db69a1e955addbc3ae",
+        "bytes": 4141
       },
       "artifact": {
         "path": "docs/diagrams/maintenance.html",
-        "canonical_sha256": "4ff624cb706462dc3c4b1516de783d44d98abf14d84bae0b5a6c69a2aa9456f6",
-        "sha256": "4ff624cb706462dc3c4b1516de783d44d98abf14d84bae0b5a6c69a2aa9456f6",
-        "bytes": 806705
+        "canonical_sha256": "8c9e96b55fe2524c79ac97699e0157e3860e0c25275e382fb2e21eef1c97c9bc",
+        "sha256": "8c9e96b55fe2524c79ac97699e0157e3860e0c25275e382fb2e21eef1c97c9bc",
+        "bytes": 806736
       }
     }
   ]

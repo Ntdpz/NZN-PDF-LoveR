@@ -21,9 +21,9 @@ SPECS = {
     "maintenance": "architecture",
 }
 SOURCE_DIRS = ("pdf_lover", "packaging", "scripts", "tests", ".githooks")
-SOURCE_FILES = ("main.py", "pyproject.toml", "requirements.txt", "AGENTS.md",
+SOURCE_FILES = ("main.py", "pyproject.toml", "requirements.txt", "Cargo.toml", "Cargo.lock", "AGENTS.md",
                 "CONTRIBUTING.md", "docs/ARCHITECTURE.md", "docs/DIAGRAMS.md")
-SOURCE_SUFFIXES = {".py", ".ps1", ".spec", ".iss"}
+SOURCE_SUFFIXES = {".py", ".ps1", ".rs", ".spec", ".iss"}
 
 
 def digest(data):

@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "host": "Windows 11 x64 build 26300, Intel Core Ultra 9 275HX, 63.43 GiB RAM, NVMe SSD",
+  "workload": "One sequential source editor check per launcher using the same Python 3.13.17 and dependencies. Package comparison uses the published 1.15.0 artifacts and a separate local candidate build.",
+  "runner_comparison": {
+    "python": {
+      "passed": true,
+      "seconds": 27.62,
+      "samples": 108,
+      "parent_private_mib_median": 9.18,
+      "parent_private_mib_max_sample": 9.18,
+      "console_lines": 2
+    },
+    "rust": {
+      "passed": true,
+      "seconds": 29.22,
+      "samples": 114,
+      "parent_private_mib_median": 0.95,
+      "parent_private_mib_max_sample": 0.95,
+      "console_lines": 2
+    },
+    "release_runner_exe_bytes": 907776
+  },
+  "rust_unit_tests": 4,
+  "windows_packaging": {
+    "files": {
+      "PDF_LoveR_1.15.0.exe": {
+        "before_bytes": 41255059,
+        "after_bytes": 41080661,
+        "saved_bytes": 174398
+      },
+      "PDF_LoveR_1.15.0_Portable.zip": {
+        "before_bytes": 42127170,
+        "after_bytes": 41945801,
+        "saved_bytes": 181369
+      },
+      "PDF_LoveR_1.15.0_Setup.exe": {
+        "before_bytes": 30936600,
+        "after_bytes": 30878305,
+        "saved_bytes": 58295
+      }
+    },
+    "excluded_tkdnd_files": 36,
+    "excluded_uncompressed_bytes": 672006,
+    "windows_tkdnd_assets_match": true,
+    "released_asset_hashes_unchanged": true,
+    "smoke_passed": [
+      "standalone_exe",
+      "portable_zip",
+      "isolated_install_and_uninstall"
+    ],
+    "existing_installation_unchanged": true
+  },
+  "limits": "Private Bytes samples cover the parent checker only. A single warm test per launcher cannot establish a speed difference. Package sizes can vary with metadata. No cold-start, physical 4 GiB/HDD, or ARM64 claims."
+}

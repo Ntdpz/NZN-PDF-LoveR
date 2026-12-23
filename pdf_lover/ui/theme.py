@@ -1,4 +1,4 @@
-"""Hallmark · Catalogue home / Workbench tool · Cobalt · native Windows adaptation.
+"""Hallmark · Catalogue home / Workbench tool · NZN violet · native Windows adaptation.
 
 Pre-emit critique: Philosophy 4 / Hierarchy 5 / Execution 4 /
 Specificity 5 / Restraint 5 / Variety 4.
@@ -8,23 +8,23 @@ OKLCH is the source of truth; Tk receives converted sRGB tokens.
 import math
 
 PALETTE = {
-    "paper": (0.955, 0.009, 250),
-    "surface": (0.996, 0.002, 250),
-    "soft": (0.948, 0.009, 250),
-    "ink": (0.245, 0.024, 258),
-    "muted": (0.485, 0.025, 258),
-    "rule": (0.885, 0.014, 250),
-    "accent": (0.525, 0.205, 260),
-    "accent-hover": (0.465, 0.19, 260),
-    "accent-pressed": (0.405, 0.16, 260),
-    "accent-ink": (0.996, 0.002, 250),
-    "tint": (0.95, 0.023, 260),
-    "focus": (0.175, 0.018, 258),
+    "paper": (0.956, 0.012, 307),
+    "surface": (0.996, 0.002, 310),
+    "soft": (0.944, 0.017, 307),
+    "ink": (0.245, 0.033, 287),
+    "muted": (0.472, 0.034, 290),
+    "rule": (0.878, 0.025, 306),
+    "accent": (0.545, 0.243, 314),
+    "accent-hover": (0.469, 0.239, 314),
+    "accent-pressed": (0.415, 0.205, 314),
+    "accent-ink": (0.996, 0.002, 310),
+    "tint": (0.938, 0.034, 305),
+    "focus": (0.14, 0.015, 285),
     "success": (0.425, 0.10, 155),
     "error": (0.485, 0.17, 26),
-    "graphite": (0.245, 0.024, 258),
-    "graphite-muted": (0.79, 0.018, 250),
-    "document-desk": (0.36, 0.019, 258),
+    "graphite": (0.185, 0.039, 270),
+    "graphite-muted": (0.79, 0.043, 306),
+    "document-desk": (0.36, 0.033, 286),
 }
 FONTS = {"display": "Segoe UI", "body": "Leelawadee UI", "mono": "Cascadia Code"}
 SPACE = {"xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32, "3xl": 40}
@@ -52,7 +52,7 @@ COLORS = {name: srgb(*value) for name, value in PALETTE.items()}
 
 
 def export_css():
-    lines = ["/* Hallmark · macrostructure: Catalogue · tone: modern-minimal · anchor hue: cobalt */",
+    lines = ["/* Hallmark · macrostructure: Catalogue · tone: modern-minimal · anchor hue: NZN violet */",
              "/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 */",
              "/* Native app consumes pdf_lover/ui/theme.py; this is its portable web token export. */", ":root {"]
     for name, (lightness, chroma, hue) in PALETTE.items():

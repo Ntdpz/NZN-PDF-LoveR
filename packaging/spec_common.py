@@ -32,7 +32,8 @@ def analysis_options():
         scripts=[str(ROOT / "main.py")],
         pathex=[str(ROOT)],
         binaries=[],
-        datas=collect_data_files("customtkinter") + collect_data_files("tkinterdnd2")
+        datas=collect_data_files("customtkinter")
+              + collect_data_files("tkinterdnd2", excludes=["tkdnd/linux-*/**", "tkdnd/osx-*/**"])
               + [(ICON, "pdf_lover/assets"), (str(ROOT / "pdf_lover/assets/fonts"), "pdf_lover/assets/fonts")]
               + license_data(),
         # The registry defers imports at runtime; explicitly bundle every ready page.
