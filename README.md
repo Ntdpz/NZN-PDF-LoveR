@@ -1,43 +1,45 @@
 # PDF LoveR
 
-โปรแกรมโอเพนซอร์สสำหรับแก้ไข จัดการหน้า และแปลง PDF บน Windows เอกสารประมวลผลบนเครื่องและใช้งานได้ออฟไลน์
+<img src="docs/images/nzn-icon.png" alt="PDF LoveR logo" width="96" height="96">
 
-[ดาวน์โหลดสำหรับ Windows](https://github.com/Ntdpz/PDF_LoveR/releases/latest) · [แจ้งปัญหาหรือเสนอฟีเจอร์](https://github.com/Ntdpz/PDF_LoveR/issues) · [ร่วมพัฒนา](CONTRIBUTING.md)
+PDF LoveR is a free, open-source Windows app for editing, organizing, and converting PDFs. It processes documents locally and works offline.
 
-![หน้าแรกของ PDF LoveR รุ่น 1.14.0](docs/images/watermark-1.14.0/home.png)
+[Download for Windows](https://github.com/Ntdpz/PDF_LoveR/releases/latest) · [Report a bug or request a feature](https://github.com/Ntdpz/PDF_LoveR/issues) · [Contribute](CONTRIBUTING.md)
 
-## ดาวน์โหลดและเริ่มใช้งาน
+![PDF LoveR home screen with the NZN violet theme](docs/images/nzn-home.png)
 
-ชุดดาวน์โหลดสำหรับ Windows 10 และ 11 แบบ 64 บิต มี Python และส่วนประกอบที่จำเป็นรวมอยู่แล้ว เลือกไฟล์จากหน้า [GitHub Releases](https://github.com/Ntdpz/PDF_LoveR/releases/latest)
+## Download and use
 
-| ไฟล์ | วิธีเริ่มใช้งาน |
+Download a build for 64-bit Windows 10 or 11 from [GitHub Releases](https://github.com/Ntdpz/PDF_LoveR/releases/latest). The downloads include the Python runtime.
+
+| Download | How to run it |
 | --- | --- |
-| Portable EXE | เปิดไฟล์โปรแกรมได้ทันที |
-| Portable ZIP | แตกไฟล์ทั้งหมดแล้วเปิด EXE โดยเก็บโฟลเดอร์ `_internal` ไว้ข้างโปรแกรม |
-| Setup EXE | เปิดตัวติดตั้งแล้วทำตามขั้นตอนเพื่อเพิ่มโปรแกรมใน Start Menu |
+| Portable EXE | Open the executable. |
+| Portable ZIP | Extract the archive and open the executable. Keep the `_internal` folder beside it. |
+| Setup EXE | Run the installer, then launch PDF LoveR from the Start menu. |
 
-เปิดเครื่องมือจากหน้าแรก เพิ่ม PDF แล้วเลือกหน้าและตั้งค่าตามงานที่ต้องการ เมื่อพร้อมให้เลือกปลายทางและเริ่มบันทึก เครื่องมือแก้ไขและจัดการหน้าบันทึกผลลัพธ์เป็น PDF ใหม่เพื่อเก็บต้นฉบับไว้
+On the home screen, browse, search, or filter tools by category. Open a tool, add your PDFs, and choose the pages and output settings you need. Editing and page-management tools save a new PDF so the original stays intact.
 
-## เครื่องมือที่พร้อมใช้
+## PDF tools
 
-| เครื่องมือ | ทำอะไรได้ |
+| Tool | What you can do |
 | --- | --- |
-| [แก้ไข PDF](docs/EDITOR.md) | วาด ไฮไลต์ และเพิ่มข้อความไทยหรืออังกฤษ รูปภาพ และสี่เหลี่ยม |
-| [รวม PDF](docs/MERGE.md) | รวมหลายไฟล์และลากจัดลำดับด้วยการ์ดภาพตัวอย่าง |
-| [แยก PDF](docs/SPLIT.md) | แยกทีละหน้า ตามช่วงหน้า หรือทุก N หน้า |
-| [แยกหน้าที่เลือก](docs/PAGE_TOOLS.md) | เลือกหน้าจากภาพตัวอย่างแล้วบันทึกเป็น PDF ใหม่ |
-| [ลบหน้าที่เลือก](docs/PAGE_TOOLS.md) | เลือกหน้าที่ต้องการเอาออกแล้วบันทึกหน้าที่เหลือ |
-| [หมุน PDF](docs/ROTATE.md) | หมุนทุกหน้าหรือเฉพาะหน้าที่เลือก พร้อมภาพตัวอย่างก่อนและหลัง |
-| [จัดเรียงหน้า PDF](docs/ORDER.md) | ลากเรียงหน้า เพิ่มหน้าจาก PDF อื่น ลบหน้า และใช้ Undo/Redo |
-| [ใส่หมายเลขหน้า](docs/PAGE_NUMBERS.md) | ใช้ตัวเลขไทยและกำหนดเลขเริ่มต้น รูปแบบ และตำแหน่ง |
-| [ใส่ลายน้ำ](docs/WATERMARK.md) | ใช้ข้อความหรือภาพ PNG/JPG และปรับตำแหน่ง มุม และความทึบ |
-| [แปลง PDF เป็นภาพ](docs/IMAGE.md) | แปลงหน้าที่เลือกเป็น PNG, JPG, WebP หรือ TIFF พร้อมตั้ง DPI ขนาดพิกเซล และเพดานไฟล์ต่อภาพ |
+| [Edit PDF](docs/EDITOR.md) | Draw, highlight, and add Thai or English text, images, and rectangles. |
+| [Merge PDFs](docs/MERGE.md) | Combine files and drag their preview cards into order. |
+| [Split PDF](docs/SPLIT.md) | Split by individual page, page ranges, or a fixed number of pages. |
+| [Extract pages](docs/PAGE_TOOLS.md) | Select pages from previews and save them to a new PDF. |
+| [Delete pages](docs/PAGE_TOOLS.md) | Remove selected pages and save the remaining pages. |
+| [Rotate pages](docs/ROTATE.md) | Rotate all or selected pages and preview the result. |
+| [Organize pages](docs/ORDER.md) | Drag to reorder, insert pages from another PDF, and undo or redo changes. |
+| [Add page numbers](docs/PAGE_NUMBERS.md) | Set the starting number, format, and position, with support for Thai numerals. |
+| [Add a watermark](docs/WATERMARK.md) | Use text or a PNG or JPG image and adjust its position, angle, and opacity. |
+| [Convert PDF to images](docs/IMAGE.md) | Export selected pages as PNG, JPG, WebP, or TIFF and set the DPI, dimensions, or file size limit per image. |
 
-ปัจจุบันยังไม่รองรับ OCR หรือ PDF ที่ต้องใช้รหัสผ่านในการเปิด ชุดแจกสำหรับ macOS, Linux และ Windows 32 บิตยังไม่มี
+OCR and password-protected PDFs are currently unsupported. Prebuilt downloads are available for 64-bit Windows.
 
-## รันจากซอร์ส
+## Run from source
 
-ใช้ Git และ Python 3.13 พร้อม Tcl/Tk 8.6 บน Windows เปิด PowerShell แล้วรันคำสั่งต่อไปนี้
+On Windows, install Git and Python 3.13 with Tcl/Tk 8.6. Run the following in PowerShell.
 
 ```powershell
 git clone https://github.com/Ntdpz/PDF_LoveR.git
@@ -48,15 +50,19 @@ python -m pip install -e .
 python -m pdf_lover
 ```
 
-แอปใช้ CustomTkinter สำหรับหน้าต่างโปรแกรม, PyMuPDF สำหรับงาน PDF และ Pillow สำหรับงานภาพ คู่มือการตั้งค่าเครื่องมือทดสอบและการสร้าง EXE, ZIP และตัวติดตั้งอยู่ใน [Development](docs/DEVELOPMENT.md)
+The desktop UI uses CustomTkinter, PDF processing uses PyMuPDF, image handling uses Pillow, and Windows file drops use TkDnD. The shared NZN theme lives in [theme.py](pdf_lover/ui/theme.py). See the [development guide](docs/DEVELOPMENT.md) for test prerequisites and Windows packaging, and the [architecture guide](docs/ARCHITECTURE.md) for the project structure.
 
-## ร่วมพัฒนา
+## Contribute
 
-- แจ้งบั๊กผ่าน [GitHub Issues](https://github.com/Ntdpz/PDF_LoveR/issues) โดยระบุเวอร์ชัน PDF LoveR, เวอร์ชัน Windows, ขั้นตอนทำซ้ำ และผลที่คาดหวัง หากต้องแนบ PDF ให้ใช้ไฟล์ตัวอย่างที่แชร์ได้
-- เสนอฟีเจอร์ใน Issues โดยอธิบายงานที่ต้องการทำ และดู [รายการงานพัฒนาต่อ](TASKS.md) เพื่อหาเรื่องที่สนใจ
-- ส่ง Pull Request พร้อมสรุปสิ่งที่เปลี่ยนและผลการทดสอบ อ่าน [Contributing](CONTRIBUTING.md) และ [Architecture](docs/ARCHITECTURE.md) สำหรับขั้นตอนแก้โค้ดและอัปเดตเอกสารประกอบ
+Bug reports, feature requests, documentation improvements, and patches are welcome.
 
-เมื่อติดตั้ง Rust/Cargo และเปิด Python environment ของโปรเจกต์แล้ว ให้รันชุดตรวจซอร์สบน Windows คำสั่งแรกใช้ TkDnD และ Poppler บน PATH สำหรับการทดสอบ UI
+- For a bug report, include the PDF LoveR version, your Windows version, steps to reproduce, and the expected and actual results. Attach a sample PDF only if you can share it publicly. [Open an issue](https://github.com/Ntdpz/PDF_LoveR/issues).
+- For a feature request, describe the PDF task you want to complete and what gets in the way today. Browse the [task list](TASKS.md) for planned work.
+- For a pull request, summarize the change and include your verification results. Follow the [contributor guide](CONTRIBUTING.md) for code, tests, and documentation.
+
+### Verify changes
+
+Install Rust and Cargo and activate the Python environment before running the source checks. The full suite uses TkDnD for native UI checks and requires Poppler tools on PATH. See the [development guide](docs/DEVELOPMENT.md) for setup details.
 
 ```powershell
 cargo run --quiet --locked --release
@@ -64,9 +70,7 @@ cargo run --quiet --locked --release -- --unit-only
 cargo run --quiet --locked --release -- --ui editor
 ```
 
-ผลแต่ละรอบอยู่ใน `build-verification/checks/` พร้อม `summary.json` และบันทึกการทดสอบ
-
-ตอนแก้ทีละเครื่องมือ เปิดหน้าที่กำลังแก้และรันเฉพาะ unit tests ของเครื่องมือนั้นได้ เช่น รวม PDF
+Results are written to `build-verification/checks/` with a `summary.json` file and test logs. To work on a single tool, you can open it directly and run its focused checks. For example, to work on Merge PDFs, run the following.
 
 ```powershell
 python -m pdf_lover --tool merge
@@ -74,6 +78,6 @@ cargo run --quiet --locked --release -- --feature merge
 cargo run --quiet --locked --release -- --feature merge --with-ui
 ```
 
-## สัญญาอนุญาต
+## License
 
-PDF LoveR เผยแพร่ภายใต้ [GNU AGPLv3](LICENSE) รายละเอียดของไลบรารีและส่วนประกอบที่รวมในชุดแจกอยู่ใน [Third-party notices](THIRD_PARTY_NOTICES.md)
+PDF LoveR is licensed under the [GNU Affero General Public License v3.0](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for libraries and components included in the Windows distributions.
