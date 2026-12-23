@@ -20,6 +20,11 @@ the registered page. Pages are created on first use and retained. Avoid loading
 large optional backends when importing a page module. Feature-specific UI belongs on the page; adding a normal
 tool should not require new branches in navigation or the drop handler.
 
+Use `python -m pdf_lover --tool <id>` to open the page directly during development.
+Add the tool ID and its primary test modules to `FEATURES` in `scripts/check.rs`
+so `--feature <id>` can run the same checks in isolation. Run the full suite
+after changes to shared code and before release.
+
 ## Shared changes
 
 Install the staged-documentation guard once per Git checkout with

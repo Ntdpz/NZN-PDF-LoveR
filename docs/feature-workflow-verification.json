@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "platform": "Windows x64, Python 3.13.17",
+  "rust_runner_tests": 5,
+  "focused_unit_seconds": {
+    "pdf-png": 0.47,
+    "merge": 0.75,
+    "split": 0.94,
+    "extract-pages": 1.4,
+    "delete-pages": 1.44,
+    "rotate": 1.28,
+    "organize": 1.38,
+    "page-numbers": 0.77,
+    "watermark": 1.64,
+    "editor": 0.4
+  },
+  "merge_with_native_ui_seconds": 5.59,
+  "home_native_seconds": 12.69,
+  "isolated_cancellation_ui_seconds": 27.67,
+  "direct_tool_launch": {
+    "initial_page": "merge",
+    "home_constructed_on_navigation": true,
+    "tool_page_reused_after_navigation": true
+  },
+  "limits": "Per-run checker times exclude Cargo startup. Each focused check executes a subset of the full suite. Source working memory, cold start, and physical 2-core / 4 GiB / HDD hardware were not measured.",
+  "source_suite": {
+    "unit_tests_passed": 122,
+    "full_run_passed_checks": 23,
+    "full_run_planned_checks": 24,
+    "full_run_failure": "Workbench Home search field was unmapped during the geometry assertion.",
+    "workbench_isolated_passed": true,
+    "workbench_isolated_seconds": 56.67
+  },
+  "packaged_verification": {
+    "portable_exe": true,
+    "portable_zip": true,
+    "installed_exe": true,
+    "uninstall_preserved_user_output": true,
+    "packaged_direct_merge_launch": true
+  }
+}

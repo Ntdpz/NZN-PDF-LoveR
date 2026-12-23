@@ -54,6 +54,27 @@ the interpreter with `--python PATH` or `PDF_LOVER_PYTHON` when needed.
 command forwards to the same Rust binary. Put Poppler's `pdftoppm`, `pdffonts`
 and `pdftotext` on PATH for the full suite.
 
+### Work on one tool
+
+Use the same tool ID to open its page and run its primary tests. For example, edit
+`pdf_lover/features/merge/page.py` for the UI or `service.py` for PDF output and run:
+
+```powershell
+python -m pdf_lover --tool merge
+cargo run --quiet --locked --release -- --feature merge
+cargo run --quiet --locked --release -- --feature merge --with-ui
+```
+
+The direct launch creates the selected page and builds Home on first navigation.
+`--feature` runs only the tool's unit module. `--with-ui` adds its primary native
+case. Extract and Delete share the page-tools suite. Use `--ui` for extra cases
+such as `merge_cards` or `drag_performance`. Run the full suite for shared changes
+and release validation. For a Python-only quick check, use
+`python -m unittest discover -s tests/unit -p test_pdf_merge.py -v`.
+
+List tool IDs with `python -m pdf_lover --help` and available checks with
+`cargo run --quiet --locked --release -- --help`.
+
 Each run prints a short result and writes one log per step and a `summary.json`
 under `build-verification/checks/`. It stops at the first failed check,
 prints the end of its log and returns a nonzero exit code. Native screenshots

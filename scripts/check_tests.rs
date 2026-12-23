@@ -48,8 +48,33 @@ fn chooses_suite_and_interpreter() {
             .map(OsString::from)
     )
     .is_err());
-    assert_eq!(steps_for(Mode::UnitOnly).len(), 3);
-    assert_eq!(steps_for(Mode::Full).len(), 3 + UI_CASES.len());
+    assert_eq!(steps_for(Mode::UnitOnly, false).len(), 3);
+    assert_eq!(steps_for(Mode::Full, false).len(), 3 + UI_CASES.len());
+}
+
+#[test]
+fn selects_feature_unit_and_optional_ui_without_repository_guards() {
+    let parse = |args: &[&str]| parse_args(args.iter().map(OsString::from));
+    let options = parse(&["--feature", "organize"]).unwrap().unwrap();
+    let steps = steps_for(options.mode, options.with_ui);
+    assert_eq!(steps.len(), 1);
+    assert_eq!(steps[0].name, "unit-organize");
+    assert_eq!(&steps[0].args[6..8], ["-p", "test_pdf_order.py"]);
+
+    let options = parse(&["--with-ui", "--feature", "extract-pages"])
+        .unwrap()
+        .unwrap();
+    let steps = steps_for(options.mode, options.with_ui);
+    assert_eq!(steps.len(), 2);
+    assert_eq!(steps[1].name, "ui-page_tools");
+    for args in [
+        &["--with-ui"][..],
+        &["--feature"],
+        &["--feature", "unknown"],
+        &["--feature", "merge", "--unit-only"],
+    ] {
+        assert!(parse(args).is_err());
+    }
 }
 
 #[test]

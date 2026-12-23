@@ -30,6 +30,7 @@ def contrast(a, b):
 
 
 def screenshot(root, name):
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     root.update()
     hwnd = ctypes.windll.user32.GetParent(root.winfo_id())
     ImageGrab.grab(window=hwnd).save(ARTIFACTS / name)

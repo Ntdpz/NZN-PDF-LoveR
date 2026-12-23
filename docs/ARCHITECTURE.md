@@ -132,7 +132,8 @@ resume after release. The drag behavior and caches are preserved when sharing th
 
 `python -m pdf_lover`, `python main.py` and the installed `pdf-lover` command
 share one entrypoint. It diverts frozen multiprocessing workers before importing
-Tk. Both PyInstaller specs use `packaging/spec_common.py` to include Windows
+Tk. With `--tool <id>`, the shell opens the registered page directly and creates
+Home when first requested. Both PyInstaller specs use `packaging/spec_common.py` to include Windows
 TkDnD libraries and package assets. Inno Setup uses generated version definitions.
 The package version and all Windows output filenames come from `version.py`.
 The Windows packages copy the project's AGPLv3 license and the bundled
@@ -140,7 +141,8 @@ components' notices. The distribution also exposes the notices as a separate
 ZIP. Matching PyMuPDF and MuPDF source archives are supplied with release assets.
 
 The Rust source checker runs Python guards, engine unit tests and native UI
-scripts in order. Its subprocesses stream to per-step files. The console shows
+scripts in order. The `--feature` mode runs one tool's unit module and can add
+its primary UI case. Its subprocesses stream to per-step files. The console shows
 the result and a bounded tail on failure. UI reports and captures use the run's
 artifact directory, preserving reviewed files in the checkout. Cargo builds
 the checker for developers, separately from the Windows application packages.

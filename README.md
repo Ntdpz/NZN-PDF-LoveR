@@ -66,6 +66,14 @@ cargo run --quiet --locked --release -- --ui editor
 
 ผลแต่ละรอบอยู่ใน `build-verification/checks/` พร้อม `summary.json` และบันทึกการทดสอบ
 
+ตอนแก้ทีละเครื่องมือ เปิดหน้าที่กำลังแก้และรันเฉพาะ unit tests ของเครื่องมือนั้นได้ เช่น รวม PDF
+
+```powershell
+python -m pdf_lover --tool merge
+cargo run --quiet --locked --release -- --feature merge
+cargo run --quiet --locked --release -- --feature merge --with-ui
+```
+
 ## สัญญาอนุญาต
 
 PDF LoveR เผยแพร่ภายใต้ [GNU AGPLv3](LICENSE) รายละเอียดของไลบรารีและส่วนประกอบที่รวมในชุดแจกอยู่ใน [Third-party notices](THIRD_PARTY_NOTICES.md)

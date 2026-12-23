@@ -14,7 +14,7 @@
       "id": "launch",
       "type": "backend",
       "label": "เริ่มโปรแกรม",
-      "sublabel": "main.py / python -m pdf_lover",
+      "sublabel": "หน้าแรกหรือเปิดด้วย --tool",
       "pos": [
         60,
         40

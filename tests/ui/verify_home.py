@@ -137,14 +137,19 @@ def main():
     ctk.set_window_scaling(1.25)
     root = ctk.CTk()
     root.report_callback_exception = lambda kind, value, trace: errors.append(str(value))
-    app = App(root)
+    app = App(root, initial_tool='merge')
+    assert app.route == 'merge' and app.home is None and set(app.views) == {'merge'}
+    merge = app.active_page
+    assert app.show_home()
     root.geometry('1080x780+10+10')
     pump(root, 0.6)
+    assert app.home.winfo_ismapped() and not merge.winfo_ismapped()
     capture(root, 'home-scaled.png')
+    assert app.show_tool('merge') and app.active_page is merge
     assert not errors, errors
     dispose(root)
     report = {'passed': True, 'tools': len(TOOLS), 'categories': len(CATEGORIES), 'ready': len(ready),
-              'checks': ['lazy page creation and retained instances', 'shell owns the only event polling timer', 'Thai/English search', 'category/status filtering', 'planned details', 'empty state',
+              'checks': ['lazy page creation and retained instances', 'direct tool launch and lazy home navigation', 'shell owns the only event polling timer', 'Thai/English search', 'category/status filtering', 'planned details', 'empty state',
                          'queue/settings retained', 'busy navigation guard', 'real two-page PNG conversion',
                          '920/1080/1440 widths', '100%/125% scaling', 'no callback errors']}
     (ARTIFACTS/'home-check.json').write_text(json.dumps(report, indent=2), encoding='utf-8')

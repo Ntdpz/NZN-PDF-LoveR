@@ -14,7 +14,7 @@
       "id": "implement",
       "type": "backend",
       "label": "เพิ่มหรือแก้ฟีเจอร์",
-      "sublabel": "page/service · เป้าหมาย PC 4 GiB",
+      "sublabel": "page/service · ตรวจด้วย --feature",
       "pos": [
         60,
         40

@@ -5,14 +5,13 @@ from pdf_lover.catalog import TOOLS
 from pdf_lover.features.registry import PAGE_FACTORIES, validate_registry
 from pdf_lover.platform.file_drop import FileDrop
 from pdf_lover.ui.controls import UIControls
-from pdf_lover.ui.home import HomePage
 from pdf_lover.ui.pdf_previews import PreviewCoordinator
 from pdf_lover.ui.theme import COLORS as C
 from pdf_lover.version import VERSION
 
 
 class App(UIControls):
-    def __init__(self, root):
+    def __init__(self, root, *, initial_tool=None):
         self.root = root
         self.preview_coordinator = PreviewCoordinator()
         self.busy = False
@@ -31,9 +30,11 @@ class App(UIControls):
         self.init_fonts()
         validate_registry()
         self.views = {}
-        self.home = HomePage(root, self)
-        self.home.grid(row=0, column=0, sticky="nsew")
-        self.show_home()
+        self.home = None
+        if initial_tool is None:
+            self.show_home()
+        else:
+            self.show_tool(initial_tool)
         self.file_drop = FileDrop(self)
         root.bind("<Control-o>", self._open_pdf_shortcut)
         root.bind("<Control-Return>", self._start_shortcut)
@@ -75,6 +76,12 @@ class App(UIControls):
     def merge(self):
         return self.get_page("merge")
 
+    def get_home(self):
+        if self.home is None:
+            from pdf_lover.ui.home import HomePage
+            self.home = HomePage(self.root, self)
+        return self.home
+
     def show_home(self):
         if self.busy:
             self.active_status("กำลังทำงานอยู่ · รอให้เสร็จก่อนกลับไปเลือกเครื่องมือ")
@@ -83,7 +90,7 @@ class App(UIControls):
             view.set_active(False)
             view.grid_remove()
         self.preview_coordinator.stop()
-        self.home.grid()
+        self.get_home().grid(row=0, column=0, sticky="nsew")
         self.route = "home"
         self.root.title(f"PDF LoveR {VERSION} · เครื่องมือ PDF")
         return True
@@ -93,14 +100,15 @@ class App(UIControls):
         if tool is None:
             return False
         if not tool.ready:
-            self.home.show_detail(tool)
+            self.get_home().show_detail(tool)
             return False
         if self.busy and self.route != tool_id:
             return False
         self.get_page(tool_id)
-        if self.home.detail_window:
-            self.home.close_detail()
-        self.home.grid_remove()
+        if self.home is not None:
+            if self.home.detail_window:
+                self.home.close_detail()
+            self.home.grid_remove()
         for key, view in self.views.items():
             if key != tool_id:
                 view.set_active(False)
