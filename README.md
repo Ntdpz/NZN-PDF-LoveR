@@ -4,7 +4,7 @@
 
 PDF LoveR is a free, open-source Windows app for editing, organizing, and converting PDFs. It processes documents locally and works offline.
 
-[Download for Windows](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest) · [Report a bug or request a feature](https://github.com/Ntdpz/NZN-PDF-LoveR/issues) · [Contribute](CONTRIBUTING.md)
+[Download for Windows](#download-and-use) · [Report a bug or request a feature](https://github.com/Ntdpz/NZN-PDF-LoveR/issues) · [Contribute](CONTRIBUTING.md)
 
 ![PDF LoveR home screen with the NZN owl mascot in the header](docs/images/nzn-owl-home.png)
 
@@ -14,9 +14,9 @@ Download a build for 64-bit Windows 10 or 11 from [GitHub Releases](https://gith
 
 | Download | How to run it |
 | --- | --- |
-| Portable EXE | Open the executable. |
-| Portable ZIP | Extract the archive and open the executable. Keep the `_internal` folder beside it. |
-| Setup EXE | Run the installer, then launch PDF LoveR from the Start menu. |
+| [Portable EXE](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1.exe) | Open the executable. |
+| [Portable ZIP](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1_Portable.zip) | Extract the archive and open the executable. Keep the `_internal` folder beside it. |
+| [Setup EXE](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1_Setup.exe) | Run the installer, then launch PDF LoveR from the Start menu. |
 
 On the home screen, browse, search, or filter tools by category. Open a tool, add your PDFs, and choose the pages and output settings you need. Editing and page-management tools save a new PDF so the original stays intact.
 
