@@ -9,17 +9,17 @@
     "docs/ARCHITECTURE.md": "03204d250ccd08c1ac6d1b746403af700cf19c1a41006ad8760523e8d77a84b2",
     "docs/DIAGRAMS.md": "5e3bd1c6e63653c6d31d78f0c6c1d3ab563911a0ed5fd3ad6dff744be09cc753",
     "main.py": "f9930803372107e6bcb6ee64bc1cbae518ccb9221adfc34e8dce74de2d0fd1b0",
-    "packaging/PDF_to_PNG.iss": "1c80b2e91663945715afb0ffb229cc61ef8aef4435dbd3a512809e5a9f75dfbf",
+    "packaging/PDF_to_PNG.iss": "1728346afd412e51ed71ef3fac08aa4382f5c50b872113687c1956830f09d535",
     "packaging/build_release.ps1": "270ba4a16a0f4f0c8f340bfc2e8b78ca30b3a7ac40a1ec3112de90809ec577fe",
     "packaging/folder.spec": "83348bdf6cea0f790e1a717a59f495cae359b31b59c3b3f8f3c043a01dc01b64",
     "packaging/portable.spec": "a4e6a7bbe5fb09275af6b095c12e66f1aed6a410987fac3f4d36d3947fcc8648",
-    "packaging/prepare_version.py": "9a9d44f8f408b15d8762847778db16b595b09132d6781426bafa5f935edbbf64",
+    "packaging/prepare_version.py": "0b18defd515c0b4980eec461b32af662d584d7ff749b0fdbdcdde32eb86c795b",
     "packaging/spec_common.py": "e69556135c68fac594a0817fb0f98a18dde99f7edfe5810ded1ff2e200aae904",
     "packaging/verify_distribution.ps1": "71d91cbdfb3e171630c8038266b04cdc71a97a3045c71df6c12c7228d6333c22",
-    "packaging/version.iss": "0dd272a03a292a68c534bcf519a972a5034836ba698d980d15779c25b5b84c0b",
+    "packaging/version.iss": "eee6a4e0fe8841817bce9c5e0ee28e763b5ac2419e2299e1604ca344b3f74b0c",
     "pdf_lover/__init__.py": "c1c4a7512266b8c4581b3b4780643c1b66028a4db7f3ab2e2eb9c95d7a730b25",
     "pdf_lover/__main__.py": "24c84f6619903e87a263b9b568223be689c80c99d7b9d6aef794f0b0a1b12544",
-    "pdf_lover/app.py": "1cf7bef280bd892b4bf29a34254f2769804cefc92e3deabf1374fc20f6a13461",
+    "pdf_lover/app.py": "e63e6d8d27ff17f26dba11e7d535703fe46ba11a75107dd4183d469b1e336b84",
     "pdf_lover/catalog.py": "e2f39db7b428a813f51531b34530946cf22ab59efde5dc8467df21505a495f30",
     "pdf_lover/core/__init__.py": "2fec6b86a83b1bb5171feb3aa08dd6f0dccf139df658d6ee42a00222f24e2ed2",
     "pdf_lover/core/cancellation.py": "4569679e92cd057b0c3211ebef3b4748a1295a66f773173e0b1c27d0f627dcfd",
@@ -74,7 +74,7 @@
     "pdf_lover/ui/__init__.py": "19c41fe5e771a5a96e4ff685a1707750beb60a28ffebb2675a4d79dc6e75d30d",
     "pdf_lover/ui/activity.py": "ce4b13698e13360459159db7ce11a9cc75395ed9ebf477d9fd4424e2b9def145",
     "pdf_lover/ui/controls.py": "8107fe9e7d4455d34f9ecd77d646079bcb12ef4ee1b045bfbddcec078ea4968a",
-    "pdf_lover/ui/home.py": "269c221878a870edd7e9cd43f38ce90de0b5cd04fa0e379cfc55058d799f4897",
+    "pdf_lover/ui/home.py": "33ff1fb0ea826fa8cf1e75b2daff553f5d13872568f882dc5ee240e1011342a0",
     "pdf_lover/ui/icons.py": "8b36b24464bf2c4779ea1cf41b0a98dae34b3a56f3da7039253c6e90f2c0f7fe",
     "pdf_lover/ui/navigation.py": "95ae6936d3bf93d16b9cd1108340d49690b65dc2c17f60469b82dc830f50d75c",
     "pdf_lover/ui/page_gestures.py": "9dee33051d87e01ef1c873c20cf7a4d6b2759e79944c94126989f43864197b72",
@@ -84,9 +84,9 @@
     "pdf_lover/ui/pdf_previews.py": "0bd6e9a5b783ce0fc69a38616c79e7af2a20ee43346ec7891cb1cb6e43a7bd7e",
     "pdf_lover/ui/theme.py": "af92644a4a4b9b737ceca5bd34f10c65aa53e2410219a1ec001bb10bcb8a3f3b",
     "pdf_lover/ui/tooltip.py": "5d6fc214e697a809c37c0f3b9c929ce9cd96b08dd5966a996d066f67cb4a4c07",
-    "pdf_lover/ui/update_controls.py": "fd596742dde1ef447bf36f51315d357ca7d958166d5276b9636c10602923482a",
+    "pdf_lover/ui/update_controls.py": "9146d011a29b10e3159c8c5f6c8f19e4e7ff658ea6fb8d560dc87ec50cab1cdf",
     "pdf_lover/ui/workbench.py": "ad886dead38a6f9fb0301ae5e211f5b774069346e6790c532bd3b9a6356bdee6",
-    "pdf_lover/version.py": "11f0a54ae6fe90431ab868fe74a8eb7d083e9c672df2f8bbddaa2b5ddaaf2bd3",
+    "pdf_lover/version.py": "476f4c7fe6700988d1ae7aa5310791c7fd824c06c223661628cd8ee0c5707915",
     "pyproject.toml": "49bcac5b95749e74a2c387ffae9325afb1ae768a03e414dbbe0eb20eba84b384",
     "requirements.txt": "6876beb4cdea0141ea89b9484fbc905e9c47388a9957afb72f3565534eef3f4c",
     "scripts/benchmark_image.py": "4f29087c5e07595acf87880ec4cc127a31860bc6966df66cfe941875bce20292",
@@ -149,15 +149,15 @@
       "type": "architecture",
       "specification": {
         "path": "docs/diagrams/application.architecture.json",
-        "canonical_sha256": "c02d465d32a503fed497cb5bbbb0add6c7c21b8b1eb4313ba3c4dc474d5c200a",
-        "sha256": "a86a31991722740c97d21995fd671b4e7b53fe23dd8b2c64513de8b46dcf653e",
-        "bytes": 6429
+        "canonical_sha256": "e0a8098f50977ba8532be231229a71ed15cde12871d3de0290cf0c2ead0eb4ca",
+        "sha256": "d7a8eff5479fffe2ec5e51d2b18bfbdb849d8f699688c3551664c6e62c8ebe0b",
+        "bytes": 6405
       },
       "artifact": {
         "path": "docs/diagrams/application.html",
-        "canonical_sha256": "a8bc0f3a306d3f089e54515387a5167e4bff6657bd7b95866a40f47c233a8168",
-        "sha256": "a8bc0f3a306d3f089e54515387a5167e4bff6657bd7b95866a40f47c233a8168",
-        "bytes": 815381
+        "canonical_sha256": "bba21cdf5be5da55983fb3f3d768916c21a4eb0e6fd81e44be8d61fbd61d684c",
+        "sha256": "bba21cdf5be5da55983fb3f3d768916c21a4eb0e6fd81e44be8d61fbd61d684c",
+        "bytes": 815281
       }
     },
     {
@@ -165,15 +165,15 @@
       "type": "workflow",
       "specification": {
         "path": "docs/diagrams/processing.workflow.json",
-        "canonical_sha256": "8daffbf204f9d1db9c3794ba349cc98de262c3163ad67ee0e45e13137d5cda17",
-        "sha256": "8daffbf204f9d1db9c3794ba349cc98de262c3163ad67ee0e45e13137d5cda17",
-        "bytes": 5422
+        "canonical_sha256": "859b52bf252dbf7f8eb706b1c8dff1787a2b7271c3b9147802b3e6d2ebcc0b85",
+        "sha256": "7799e59836437d467bf0f7ec5d38bd2427117bb1f37bf01840bc14351b1e2939",
+        "bytes": 5638
       },
       "artifact": {
         "path": "docs/diagrams/processing.html",
-        "canonical_sha256": "8df51144bd8bd5796f76d9ee6e5d3aa2f17835f1109d5fea33bd3412f5e6582a",
-        "sha256": "8df51144bd8bd5796f76d9ee6e5d3aa2f17835f1109d5fea33bd3412f5e6582a",
-        "bytes": 815015
+        "canonical_sha256": "5b492bd71a1edbe29c0d38e643fdffeb55389b94451ced367be6b637fc4fcff6",
+        "sha256": "5b492bd71a1edbe29c0d38e643fdffeb55389b94451ced367be6b637fc4fcff6",
+        "bytes": 815027
       }
     },
     {
@@ -181,15 +181,15 @@
       "type": "architecture",
       "specification": {
         "path": "docs/diagrams/maintenance.architecture.json",
-        "canonical_sha256": "44b6b7c8b43b7c1bf49febf0920f649e0fbe89f9018d7cb2f55def28bf870f71",
-        "sha256": "11340741b8979b1adb9157fd5205c6fb2839e71c1fab3690a264cc7a6ae21f78",
-        "bytes": 4395
+        "canonical_sha256": "560293cf9a18b6b18efa14d4564ed91dc84f00f7604dd7138417785289a23498",
+        "sha256": "fae36dcef150c4ca07195f10a143670b0d7185c4d6fb2f974f5efe0570c4fe4a",
+        "bytes": 4399
       },
       "artifact": {
         "path": "docs/diagrams/maintenance.html",
-        "canonical_sha256": "2dc89753d3582446f4c9e687beff6a358d0b9dcf005d7d5c679db6c8f3c599ae",
-        "sha256": "2dc89753d3582446f4c9e687beff6a358d0b9dcf005d7d5c679db6c8f3c599ae",
-        "bytes": 806984
+        "canonical_sha256": "ff27c9f10cd59d418a1cf111d3d059234917ddf33dafc3455f7b4772771453ba",
+        "sha256": "ff27c9f10cd59d418a1cf111d3d059234917ddf33dafc3455f7b4772771453ba",
+        "bytes": 806996
       }
     }
   ]

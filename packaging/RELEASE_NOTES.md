@@ -1,3 +1,7 @@
+# NZN-PDF-LoveR 1.16.1
+
+- Show the product name without a version number in the app window, Home and Windows installer.
+
 # PDF LoveR 1.7.0 — full document desk redesign
 
 2026-10-02. Full-width task home replaces category sidebar and tall catalogue cards.

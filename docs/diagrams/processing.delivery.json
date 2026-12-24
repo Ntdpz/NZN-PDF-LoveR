@@ -2,13 +2,13 @@
   "ok": true,
   "type": "workflow",
   "specification": {
-    "sha256": "8daffbf204f9d1db9c3794ba349cc98de262c3163ad67ee0e45e13137d5cda17",
-    "bytes": 5422,
+    "sha256": "7799e59836437d467bf0f7ec5d38bd2427117bb1f37bf01840bc14351b1e2939",
+    "bytes": 5638,
     "path": "docs/diagrams/processing.workflow.json"
   },
   "artifact": {
-    "sha256": "8df51144bd8bd5796f76d9ee6e5d3aa2f17835f1109d5fea33bd3412f5e6582a",
-    "bytes": 815015,
+    "sha256": "5b492bd71a1edbe29c0d38e643fdffeb55389b94451ced367be6b637fc4fcff6",
+    "bytes": 815027,
     "path": "docs/diagrams/processing.html"
   },
   "checks": [

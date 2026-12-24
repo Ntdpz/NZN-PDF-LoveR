@@ -2,13 +2,13 @@
   "ok": true,
   "type": "architecture",
   "specification": {
-    "sha256": "a86a31991722740c97d21995fd671b4e7b53fe23dd8b2c64513de8b46dcf653e",
-    "bytes": 6429,
+    "sha256": "d7a8eff5479fffe2ec5e51d2b18bfbdb849d8f699688c3551664c6e62c8ebe0b",
+    "bytes": 6405,
     "path": "docs/diagrams/application.architecture.json"
   },
   "artifact": {
-    "sha256": "a8bc0f3a306d3f089e54515387a5167e4bff6657bd7b95866a40f47c233a8168",
-    "bytes": 815381,
+    "sha256": "bba21cdf5be5da55983fb3f3d768916c21a4eb0e6fd81e44be8d61fbd61d684c",
+    "bytes": 815281,
     "path": "docs/diagrams/application.html"
   },
   "checks": [

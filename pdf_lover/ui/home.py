@@ -8,7 +8,7 @@ from pdf_lover.catalog import CATEGORIES, TOOLS, find_tools
 from pdf_lover.ui.icons import app_logo, tool_icon
 from pdf_lover.ui.theme import COLORS as C, FONTS, RADIUS, SPACE as S
 from pdf_lover.ui.update_controls import UpdateControls
-from pdf_lover.version import VERSION
+from pdf_lover.version import APP_NAME
 
 
 class HomePage(ctk.CTkFrame):
@@ -41,17 +41,14 @@ class HomePage(ctk.CTkFrame):
         self.label(self.sidebar, "", image=app_logo()).grid(
             row=0, column=0, padx=(S["xl"], S["sm"]), pady=S["xs"]
         )
-        self.label(self.sidebar, "PDF LoveR", font=self.app.font_title, color="accent-ink").grid(
+        self.label(self.sidebar, APP_NAME, font=self.app.font_title, color="accent-ink").grid(
             row=0, column=1, padx=(0, S["xl"]), pady=S["lg"]
         )
         self.label(self.sidebar, "โต๊ะทำงานเอกสาร", font=self.app.font_body, color="graphite-muted").grid(
             row=0, column=2, sticky="w"
         )
-        self.label(self.sidebar, f"v{VERSION}", font=self.app.font_small, color="graphite-muted").grid(
-            row=0, column=3, padx=S["xl"]
-        )
         self.updates = UpdateControls(self)
-        self.updates.button.grid(row=0, column=4, padx=(0, S["xl"]))
+        self.updates.button.grid(row=0, column=3, padx=S["xl"])
         self.nav_buttons = {}
 
     def _choose_documents(self):
@@ -177,7 +174,7 @@ class HomePage(ctk.CTkFrame):
             return self.detail_window
         dialog = ctk.CTkToplevel(self)
         self.detail_window = dialog
-        dialog.title(tool.title + " · PDF LoveR")
+        dialog.title(f"{tool.title} · {APP_NAME}")
         dialog.configure(fg_color=C["surface"])
         dialog.resizable(False, False)
         scale = ctk.ScalingTracker.get_window_scaling(self.app.root)

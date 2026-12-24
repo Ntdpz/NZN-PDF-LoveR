@@ -7,7 +7,7 @@ from pdf_lover.ui.controls import UIControls
 from pdf_lover.ui.icons import APP_ICON
 from pdf_lover.ui.pdf_previews import PreviewCoordinator
 from pdf_lover.ui.theme import COLORS as C
-from pdf_lover.version import VERSION
+from pdf_lover.version import APP_NAME
 
 
 class App(UIControls):
@@ -19,7 +19,7 @@ class App(UIControls):
         self.closed = False
         self.update_in_progress = False
         self.event_timer = None
-        root.title(f"PDF LoveR {VERSION} · เครื่องมือ PDF")
+        root.title(APP_NAME)
         if APP_ICON.exists():
             root.iconbitmap(str(APP_ICON))
         root.geometry("1080x780")
@@ -92,7 +92,7 @@ class App(UIControls):
         self.preview_coordinator.stop()
         self.get_home().grid(row=0, column=0, sticky="nsew")
         self.route = "home"
-        self.root.title(f"PDF LoveR {VERSION} · เครื่องมือ PDF")
+        self.root.title(APP_NAME)
         return True
 
     def show_tool(self, tool_id):
@@ -116,7 +116,7 @@ class App(UIControls):
         self.route = tool_id
         self.active_page.grid(row=0, column=0, sticky="nsew")
         self.active_page.set_active(True)
-        self.root.title(tool.title + f" · PDF LoveR {VERSION}")
+        self.root.title(f"{tool.title} · {APP_NAME}")
         self.active_page.add_button._canvas.focus_set()
         return True
 

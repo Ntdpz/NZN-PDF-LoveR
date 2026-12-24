@@ -1,13 +1,12 @@
 ; Rebuild with Inno Setup 6.3+ from this file.
 #include "version.iss"
-#define AppName "PDF LoveR"
 #define AppExeName AppBaseName + ".exe"
 
 [Setup]
 AppId={{743E935A-23DA-4E3B-A5A2-8A2D6F11FEC8}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppVerName={#AppName} {#AppVersion}
+AppVerName={#AppName}
 DefaultDirName={localappdata}\Programs\PDF LoveR
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
@@ -25,8 +24,8 @@ SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 VersionInfoVersion={#AppFileVersion}
-VersionInfoDescription=PDF LoveR Setup
-VersionInfoProductName=PDF LoveR
+VersionInfoDescription={#AppName} Setup
+VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersion}
 
 [Languages]
@@ -46,7 +45,7 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#AppExeName}"; Description: "Open PDF LoveR"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExeName}"; Description: "Open {#AppName}"; Flags: nowait postinstall skipifsilent
 
 ; Uninstall removes only files installed by this package. Converted images and
 ; other files created by the user are not listed in [UninstallDelete].

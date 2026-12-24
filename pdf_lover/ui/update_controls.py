@@ -8,7 +8,7 @@ import customtkinter as ctk
 
 from pdf_lover.platform import updates
 from pdf_lover.ui.theme import COLORS as C, SPACE as S
-from pdf_lover.version import VERSION
+from pdf_lover.version import APP_NAME, VERSION
 
 
 class UpdateControls:
@@ -40,7 +40,7 @@ class UpdateControls:
     def check(self):
         kind = updates.current_distribution()
         if kind is None:
-            messagebox.showinfo("PDF LoveR", "ระบบอัปเดตใช้ได้ในแอป Windows แบบ Installer หรือ Portable",
+            messagebox.showinfo(APP_NAME, "ระบบอัปเดตใช้ได้ในแอป Windows แบบ Installer หรือ Portable",
                                 parent=self.app.root)
             return
         self.button.configure(state="disabled", text="Checking…")
@@ -48,12 +48,12 @@ class UpdateControls:
 
     def check_failed(self, error):
         self.button.configure(state="normal", text="Check for updates")
-        messagebox.showerror("PDF LoveR", f"ตรวจอัปเดตไม่สำเร็จ\n{error}", parent=self.app.root)
+        messagebox.showerror(APP_NAME, f"ตรวจอัปเดตไม่สำเร็จ\n{error}", parent=self.app.root)
 
     def checked(self, update):
         self.button.configure(state="normal", text="Check for updates")
         if update is None:
-            messagebox.showinfo("PDF LoveR", f"v{VERSION} เป็นเวอร์ชันล่าสุดแล้ว", parent=self.app.root)
+            messagebox.showinfo(APP_NAME, f"v{VERSION} เป็นเวอร์ชันล่าสุดแล้ว", parent=self.app.root)
         else:
             self.offer(update)
 
@@ -61,7 +61,7 @@ class UpdateControls:
         root = self.app.root
         dialog = ctk.CTkToplevel(root)
         dialog.withdraw()
-        dialog.title("PDF LoveR · Update available")
+        dialog.title(f"{APP_NAME} · Update available")
         dialog.configure(fg_color=C["surface"])
         dialog.resizable(False, False)
         dialog.transient(root)
