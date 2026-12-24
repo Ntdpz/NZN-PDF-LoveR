@@ -98,7 +98,7 @@
       "id": "verify",
       "type": "security",
       "label": "ตรวจชุดแจกบน Windows",
-      "sublabel": "EXE · ZIP · install · uninstall",
+      "sublabel": "ทดสอบ EXE · ZIP · Setup · SHA-256",
       "pos": [
         940,
         340
@@ -111,8 +111,8 @@
     {
       "id": "distribute",
       "type": "external",
-      "label": "ชุดแจกพร้อมส่ง",
-      "sublabel": "dist/PDF_LoveR_[Version]",
+      "label": "เผยแพร่ผ่าน GitHub Releases",
+      "sublabel": "ทดสอบอัปเดตจากรุ่นก่อน",
       "pos": [
         940,
         490

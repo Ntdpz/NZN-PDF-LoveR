@@ -17,6 +17,7 @@ class App(UIControls):
         self.busy = False
         self.route = "home"
         self.closed = False
+        self.update_in_progress = False
         self.event_timer = None
         root.title(f"PDF LoveR {VERSION} · เครื่องมือ PDF")
         if APP_ICON.exists():
@@ -169,6 +170,8 @@ class App(UIControls):
                 self.event_timer = None
 
     def close(self):
+        if self.update_in_progress:
+            return
         if self.busy:
             self.active_status("กำลังทำงานอยู่ · รอให้เสร็จก่อนปิดโปรแกรม")
         else:

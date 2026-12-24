@@ -35,6 +35,7 @@ def analysis_options():
         datas=collect_data_files("customtkinter")
               + collect_data_files("tkinterdnd2", excludes=["tkdnd/linux-*/**", "tkdnd/osx-*/**"])
               + [(ICON, "pdf_lover/assets"), (str(ROOT / "pdf_lover/assets/fonts"), "pdf_lover/assets/fonts")]
+              + [(str(ROOT / "pdf_lover/platform/apply_update.ps1"), "pdf_lover/platform")]
               + license_data(),
         # The registry defers imports at runtime; explicitly bundle every ready page.
         hiddenimports=[factory.module for factory in PAGE_FACTORIES.values()],

@@ -56,7 +56,7 @@
       "id": "home",
       "type": "frontend",
       "label": "หน้าเลือกเครื่องมือ",
-      "sublabel": "โต๊ะงานเต็มหน้า · 10 งานพร้อมใช้",
+      "sublabel": "เครื่องมือ · เวอร์ชัน · ตรวจอัปเดต",
       "pos": [
         60,
         190
@@ -70,7 +70,7 @@
       "id": "windows",
       "type": "external",
       "label": "ระบบ Windows",
-      "sublabel": "TkDnD · โฟลเดอร์ Documents",
+      "sublabel": "TkDnD · Documents · ติดตั้งอัปเดต",
       "pos": [
         500,
         190

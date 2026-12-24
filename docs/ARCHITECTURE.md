@@ -466,3 +466,16 @@ CropBox coordinates, preserving original PDF pages. It checks input signatures
 and the staged document before exclusive publication. Cancellation checkpoints
 leave previous output and the original intact. The [editor guide](EDITOR.md)
 lists session, object, pixel and image-byte limits.
+
+## อัปเดตแอปบน Windows
+
+หน้า Home แสดงเวอร์ชันจาก `version.py` และเปิดให้ตรวจ GitHub Releases ด้วย
+**Check for updates** เท่านั้น การตรวจและดาวน์โหลดทำใน worker ส่วน Tk
+แสดงผลและขอการยืนยันบน main thread
+
+`platform/updates.py` เลือก Setup, Portable ZIP หรือ Portable EXE
+ตามชุดที่กำลังรัน และตรวจ SHA-256 ก่อนส่งงานให้ PowerShell helper
+ตัว Installer ใช้ Inno Setup กับโฟลเดอร์ติดตั้งเดิม ตัว Portable สำรอง
+EXE และไลบรารีของ ZIP ก่อนสลับไฟล์ แล้วรอสัญญาณจากหน้าต่างรุ่นใหม่
+หากเปิดไม่สำเร็จ helper จะคืนไฟล์เดิมและเปิดรุ่นเดิมอีกครั้ง
+ขั้นตอนเผยแพร่และตรวจอัปเกรดอยู่ใน [AGENTS.md](../AGENTS.md)

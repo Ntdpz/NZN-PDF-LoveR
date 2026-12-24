@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.15.1",
+  "version": "1.16.0",
   "decision": "accepted",
   "target": {
     "cpu_cores": 2,
@@ -8,11 +8,11 @@
     "disk": "HDD"
   },
   "impact": {
-    "memory": "One Tk image and one outstanding editor preview in the shared 16-request / 4-result coordinator. 800x640 fit with fractional-pixel rounding. History holds references to immutable overlays, bounded at 32 commands per direction. 48 objects/page, 512/project, 1024 points/stroke. Placed images have a combined 24 MP and 40 MiB budget. Tk stores image metadata. The 240-page synthetic run measured 64.60–70.17 MiB before opening, 132.21–135.12 MiB including child while editing, and 67.57–71.08 MiB after hide. The source checker streams subprocess output to disk and reads at most 3,000 bytes for a failed step. The Rust checker parent used 0.95 MiB median Private Bytes versus 9.18 MiB for Python in one matched editor check. The NZN palette replaces values for the same color names and allocates no new theme images or caches. Direct tool launch defers the Home widgets and related imports until first navigation. The selected tool uses the existing shared coordinator and job guard. The Home header decodes one 96-pixel RGBA icon (36 KiB raw) and keeps a single Tk logo widget. Direct tool launch still defers Home.",
-    "cpu_ui": "Main thread draws one Canvas gesture at 16-ms intervals and commits on release. Single active import/export worker, events32, no independent poll loop. Cancel checks between pages and objects, plus before and after native publication. Native 920x700 at 100% and 125% scaled and compared exported preview bytes. Native cases remain sequential. Tk-generated input requires confirmed widget focus with a ten-second deadline. The ordering test observes any external foreground loss during the drag. This comparison ran the same native workload in 27.62 seconds (Python) and 29.22 seconds (Rust). A single sample does not demonstrate a speed improvement. The NZN theme converts the same 17 OKLCH tokens on import. Native Home and PDF-to-image checks passed. Feature checks execute one test module and optionally one native case sequentially. All ten feature IDs passed. The native Home check confirmed direct launch and subsequent Home navigation. The logo is static and uses the existing CustomTkinter scaling path.",
-    "disk_startup": "The registry loads the editor on first use. Preview reads only the current requested page and serializes that page for edited alpha. The export stages a new PDF alongside its destination, reopens it for geometry verification and publishes exclusively. No extra startup process and no disk thumbnail cache. Version 1.15.0 adds bundled notice files and a 70,275-byte notice ZIP. Corresponding-source archives are separate downloads and are never installed or loaded at startup. Routine checks keep reports, logs and screenshots in the ignored per-run directory. The runner is a development command. Windows packages shed 36 Linux/macOS TkDnD files, 672,006 uncompressed bytes. The rebuilt single-file Portable, ZIP and Setup saved 174,398, 181,369 and 58,295 bytes respectively. The release checker is 907,776 bytes in the development directory. The shared theme source changed from 3069 to 3079 bytes after newline normalization. The theme adds no asset loads. Focused checks generate logs only for the selected steps and do not package the application. Direct tool launch defers Home setup. The Home header reads the bundled Windows ICO once when Home is constructed. Both use the same file and no additional runtime asset is required.",
-    "dependencies": "Reuses shipped Tk/CustomTkinter, Pillow, PyMuPDF Story, bundled Noto Sans Thai and shared preview process. Tested with Python 3.13/Tcl 8.6 and PyMuPDF 1.28.2. Runtime package requirements are unchanged. Setuptools 77 or later supports SPDX license metadata at build time. Notices are copied by PyInstaller and add no runtime dependency. The source checker uses the Rust standard library and Cargo for development. Python remains the interpreter for the existing engine, guard and UI scripts. The palette uses the existing Python math and Tk color conversion. The focused mode uses the existing Cargo runner and Python unittest discovery with no additional toolchain or runtime dependency. The owl image uses the existing Pillow ICO decoder and CustomTkinter image widget.",
-    "output_quality": "Vector pen, highlights, shapes and shaped text are added to retained native PDF pages. PNG/JPG resolution and alpha are retained. Text fitting follows the drawn frame. Tests cover original bytes, existing output, rotated CropBoxes, links/bookmarks/forms, cancellation and preview fidelity after export. The editor rerun from the new checker verified preview and saved pixels and preserved previous output. TkDnD assets retained for Windows have matching bytes. Python application and PDF operations use the existing implementation. Violet affects Tk chrome only; the native check exercised the existing PDF-to-image export with the new theme. Direct launch uses the same registered feature page and service. The native Merge and Home checks exercised PDF output and navigation. The owl is limited to the interface and executable branding. PDF editing and conversion code is unchanged."
+    "memory": "One Tk image and one outstanding editor preview in the shared 16-request / 4-result coordinator. 800x640 fit with fractional-pixel rounding. History holds references to immutable overlays, bounded at 32 commands per direction. 48 objects/page, 512/project, 1024 points/stroke. Placed images have a combined 24 MP and 40 MiB budget. Tk stores image metadata. The 240-page synthetic run measured 64.60–70.17 MiB before opening, 132.21–135.12 MiB including child while editing, and 67.57–71.08 MiB after hide. The source checker streams subprocess output to disk and reads at most 3,000 bytes for a failed step. The Rust checker parent used 0.95 MiB median Private Bytes versus 9.18 MiB for Python in one matched editor check. The NZN palette replaces values for the same color names and allocates no new theme images or caches. Direct tool launch defers the Home widgets and related imports until first navigation. The selected tool uses the existing shared coordinator and job guard. The Home header decodes one 96-pixel RGBA icon (36 KiB raw) and keeps a single Tk logo widget. Direct tool launch still defers Home. Updates stream downloads in 256 KiB chunks and bound release metadata to 1 MiB.",
+    "cpu_ui": "Main thread draws one Canvas gesture at 16-ms intervals and commits on release. Single active import/export worker, events32, no independent poll loop. Cancel checks between pages and objects, plus before and after native publication. Native 920x700 at 100% and 125% scaled and compared exported preview bytes. Native cases remain sequential. Tk-generated input requires confirmed widget focus with a ten-second deadline. The ordering test observes any external foreground loss during the drag. This comparison ran the same native workload in 27.62 seconds (Python) and 29.22 seconds (Rust). A single sample does not demonstrate a speed improvement. The NZN theme converts the same 17 OKLCH tokens on import. Native Home and PDF-to-image checks passed. Feature checks execute one test module and optionally one native case sequentially. All ten feature IDs passed. The native Home check confirmed direct launch and subsequent Home navigation. The logo is static and uses the existing CustomTkinter scaling path. Update networking, checksums and ZIP staging run off the Tk thread after a manual request. One queue poll runs only while an update operation is pending.",
+    "disk_startup": "The registry loads the editor on first use. Preview reads only the current requested page and serializes that page for edited alpha. The export stages a new PDF alongside its destination, reopens it for geometry verification and publishes exclusively. No extra startup process and no disk thumbnail cache. Version 1.15.0 adds bundled notice files and a 70,275-byte notice ZIP. Corresponding-source archives are separate downloads and are never installed or loaded at startup. Routine checks keep reports, logs and screenshots in the ignored per-run directory. The runner is a development command. Windows packages shed 36 Linux/macOS TkDnD files, 672,006 uncompressed bytes. The rebuilt single-file Portable, ZIP and Setup saved 174,398, 181,369 and 58,295 bytes respectively. The release checker is 907,776 bytes in the development directory. The shared theme source changed from 3069 to 3079 bytes after newline normalization. The theme adds no asset loads. Focused checks generate logs only for the selected steps and do not package the application. Direct tool launch defers Home setup. The Home header reads the bundled Windows ICO once when Home is constructed. Both use the same file and no additional runtime asset is required. Portable updates need temporary space for the payload and a replacement copy beside the app. The helper keeps prior application files through startup confirmation. Startup does not check GitHub.",
+    "dependencies": "Reuses shipped Tk/CustomTkinter, Pillow, PyMuPDF Story, bundled Noto Sans Thai and shared preview process. Tested with Python 3.13/Tcl 8.6 and PyMuPDF 1.28.2. Runtime package requirements are unchanged. Setuptools 77 or later supports SPDX license metadata at build time. Notices are copied by PyInstaller and add no runtime dependency. The source checker uses the Rust standard library and Cargo for development. Python remains the interpreter for the existing engine, guard and UI scripts. The palette uses the existing Python math and Tk color conversion. The focused mode uses the existing Cargo runner and Python unittest discovery with no additional toolchain or runtime dependency. The owl image uses the existing Pillow ICO decoder and CustomTkinter image widget. The updater uses Python standard library modules and Windows PowerShell, with the existing Inno Setup package for installed copies.",
+    "output_quality": "Vector pen, highlights, shapes and shaped text are added to retained native PDF pages. PNG/JPG resolution and alpha are retained. Text fitting follows the drawn frame. Tests cover original bytes, existing output, rotated CropBoxes, links/bookmarks/forms, cancellation and preview fidelity after export. The editor rerun from the new checker verified preview and saved pixels and preserved previous output. TkDnD assets retained for Windows have matching bytes. Python application and PDF operations use the existing implementation. Violet affects Tk chrome only; the native check exercised the existing PDF-to-image export with the new theme. Direct launch uses the same registered feature page and service. The native Merge and Home checks exercised PDF output and navigation. The owl is limited to the interface and executable branding. PDF editing and conversion code is unchanged. The updater targets installed program files. A portable update preserves user files alongside them, and a failed startup restores the previous executable and ZIP runtime."
   },
   "limitations": [
     "Windows 11 build 26300, Intel Core Ultra 9 275HX 24 logical processors, 63.43 GiB physical memory and NVMe SSDs. The evidence does not represent a physical 2-core / 4 GiB / HDD system.",
@@ -21,27 +21,29 @@
     "Draft edits live in memory. Existing content editing, signature validity and permanent removal of underlying information are outside this editor workflow.",
     "The checker comparison is one matched warm Editor case. It measures only the runner process and does not represent speed or memory changes in the installed app.",
     "Native cases are functional smoke checks. No paired CPU, memory or cold-start timing measurements and no physical 2-core, 4 GiB, HDD system.",
-    "Focused mode timings are per-run samples on the development host and cover less work than the full suite. Direct launch time and memory were not benchmarked."
+    "Focused mode timings are per-run samples on the development host and cover less work than the full suite. Direct launch time and memory were not benchmarked.",
+    "Updater checks are functional. Download and replacement performance on a physical HDD and a 4 GiB host was not measured."
   ],
   "source_files": {
     ".githooks/pre-commit": "0a114d26a992729d568c080400e47a4d36a0ab557bd90257a3acf43c0be3383a",
+    "AGENTS.md": "7aac941219d245b0ae5627fb96b124df38af63f8db1cde4dd0e92eae69cef975",
     "CONTRIBUTING.md": "71c8b5dbbba569bea0310d9fa98f3ee343e266d92c6849406ba903eccc7d234b",
     "Cargo.lock": "fd84fb3034ea5677909d1c4e37bde0e493ae9f3a99f74d86ecfafecc8cabd1d0",
     "Cargo.toml": "2a2141f36c452f9e621acf2ed0bc07128f0b92958b6a88a61671242568aa6904",
-    "docs/ARCHITECTURE.md": "dab38ca69c624ce2fe699412c07712a54c3728f1582ab03590657044ef1a2c0e",
+    "docs/ARCHITECTURE.md": "03204d250ccd08c1ac6d1b746403af700cf19c1a41006ad8760523e8d77a84b2",
     "docs/DIAGRAMS.md": "5e3bd1c6e63653c6d31d78f0c6c1d3ab563911a0ed5fd3ad6dff744be09cc753",
     "main.py": "f9930803372107e6bcb6ee64bc1cbae518ccb9221adfc34e8dce74de2d0fd1b0",
-    "packaging/PDF_to_PNG.iss": "26cb2ccc0b932ac690e46ee912f71d7274d38cd1b67c16722d127ab319d50ecb",
+    "packaging/PDF_to_PNG.iss": "1c80b2e91663945715afb0ffb229cc61ef8aef4435dbd3a512809e5a9f75dfbf",
     "packaging/build_release.ps1": "270ba4a16a0f4f0c8f340bfc2e8b78ca30b3a7ac40a1ec3112de90809ec577fe",
     "packaging/folder.spec": "83348bdf6cea0f790e1a717a59f495cae359b31b59c3b3f8f3c043a01dc01b64",
     "packaging/portable.spec": "a4e6a7bbe5fb09275af6b095c12e66f1aed6a410987fac3f4d36d3947fcc8648",
     "packaging/prepare_version.py": "9a9d44f8f408b15d8762847778db16b595b09132d6781426bafa5f935edbbf64",
-    "packaging/spec_common.py": "ab87ae5897d5d30f8b479538dc7da9c3414071fbe00e285eeb42c991669b2610",
+    "packaging/spec_common.py": "e69556135c68fac594a0817fb0f98a18dde99f7edfe5810ded1ff2e200aae904",
     "packaging/verify_distribution.ps1": "71d91cbdfb3e171630c8038266b04cdc71a97a3045c71df6c12c7228d6333c22",
-    "packaging/version.iss": "7d078411e66b3dfa76f58b64f0a216d4aee725927ebe801fa66b29e2ad5bca20",
+    "packaging/version.iss": "0dd272a03a292a68c534bcf519a972a5034836ba698d980d15779c25b5b84c0b",
     "pdf_lover/__init__.py": "c1c4a7512266b8c4581b3b4780643c1b66028a4db7f3ab2e2eb9c95d7a730b25",
-    "pdf_lover/__main__.py": "ae69a0124794768d24366fc9affb97258b1b30920327c5678b0ceb7c5d3cb24d",
-    "pdf_lover/app.py": "8b58b98d0e79b8f20061bcac67c0de8c853bbd5cceef2fbf52e9bf792c966758",
+    "pdf_lover/__main__.py": "24c84f6619903e87a263b9b568223be689c80c99d7b9d6aef794f0b0a1b12544",
+    "pdf_lover/app.py": "1cf7bef280bd892b4bf29a34254f2769804cefc92e3deabf1374fc20f6a13461",
     "pdf_lover/catalog.py": "e2f39db7b428a813f51531b34530946cf22ab59efde5dc8467df21505a495f30",
     "pdf_lover/core/__init__.py": "2fec6b86a83b1bb5171feb3aa08dd6f0dccf139df658d6ee42a00222f24e2ed2",
     "pdf_lover/core/cancellation.py": "4569679e92cd057b0c3211ebef3b4748a1295a66f773173e0b1c27d0f627dcfd",
@@ -89,12 +91,14 @@
     "pdf_lover/features/watermark/page.py": "a3d45d4f91c6ae45e294000532f0c0c5eb4aab72e56f0010a29c9400e47918df",
     "pdf_lover/features/watermark/service.py": "87a2cb1ce242f149b930d201907f346b7269134225595f7ad094a455ee086e2b",
     "pdf_lover/platform/__init__.py": "52c2ca2ab5e54e71e4c16bb31a04afdf0ede37750f49ce80ae9caaafd36a3ca5",
+    "pdf_lover/platform/apply_update.ps1": "16b3bb3ee63a8c7aa5578cc272ea193a8a9a8fc3b037311b66dbaf79cdb506fa",
     "pdf_lover/platform/file_drop.py": "43cff0075ed7d655ef9aa5a46620c8ee96430c4a07c78be0c03ae987d11029ba",
     "pdf_lover/platform/paths.py": "67ea4b2afa4d9e299f511eb3e62cb800d0fe19e8d1476fe7ea14c7e359153c66",
+    "pdf_lover/platform/updates.py": "8d39550115d9533061598f25c7a1c112e6b911a4db8d9faa7b26809c326f6d6b",
     "pdf_lover/ui/__init__.py": "19c41fe5e771a5a96e4ff685a1707750beb60a28ffebb2675a4d79dc6e75d30d",
     "pdf_lover/ui/activity.py": "ce4b13698e13360459159db7ce11a9cc75395ed9ebf477d9fd4424e2b9def145",
     "pdf_lover/ui/controls.py": "8107fe9e7d4455d34f9ecd77d646079bcb12ef4ee1b045bfbddcec078ea4968a",
-    "pdf_lover/ui/home.py": "113075bfd8f8693d390c94d7af76938f900aae5f3ceb4c45bd69575ce97c10c8",
+    "pdf_lover/ui/home.py": "269c221878a870edd7e9cd43f38ce90de0b5cd04fa0e379cfc55058d799f4897",
     "pdf_lover/ui/icons.py": "8b36b24464bf2c4779ea1cf41b0a98dae34b3a56f3da7039253c6e90f2c0f7fe",
     "pdf_lover/ui/navigation.py": "95ae6936d3bf93d16b9cd1108340d49690b65dc2c17f60469b82dc830f50d75c",
     "pdf_lover/ui/page_gestures.py": "9dee33051d87e01ef1c873c20cf7a4d6b2759e79944c94126989f43864197b72",
@@ -104,8 +108,9 @@
     "pdf_lover/ui/pdf_previews.py": "0bd6e9a5b783ce0fc69a38616c79e7af2a20ee43346ec7891cb1cb6e43a7bd7e",
     "pdf_lover/ui/theme.py": "af92644a4a4b9b737ceca5bd34f10c65aa53e2410219a1ec001bb10bcb8a3f3b",
     "pdf_lover/ui/tooltip.py": "5d6fc214e697a809c37c0f3b9c929ce9cd96b08dd5966a996d066f67cb4a4c07",
+    "pdf_lover/ui/update_controls.py": "fd596742dde1ef447bf36f51315d357ca7d958166d5276b9636c10602923482a",
     "pdf_lover/ui/workbench.py": "ad886dead38a6f9fb0301ae5e211f5b774069346e6790c532bd3b9a6356bdee6",
-    "pdf_lover/version.py": "da33317e98965dfc20077ace5283ad09a8f9b1f35d9efc70fdd149e9a3f81656",
+    "pdf_lover/version.py": "11f0a54ae6fe90431ab868fe74a8eb7d083e9c672df2f8bbddaa2b5ddaaf2bd3",
     "pyproject.toml": "49bcac5b95749e74a2c387ffae9325afb1ae768a03e414dbbe0eb20eba84b384",
     "requirements.txt": "6876beb4cdea0141ea89b9484fbc905e9c47388a9957afb72f3565534eef3f4c",
     "scripts/benchmark_image.py": "4f29087c5e07595acf87880ec4cc127a31860bc6966df66cfe941875bce20292",
@@ -141,7 +146,7 @@
     "tests/ui/verify_png.py": "fdcf7cebfa11e05451632fa660b8175a524bcbd06ad6ece125b305d5627850a9",
     "tests/ui/verify_resources.py": "3980a723c3c5e5d2b8e192701a2d82f738f985ea9930b2ea9ebba9907cdd36db",
     "tests/ui/verify_rotate.py": "80d2284e8280eb816c000f303db24ae8be3ba66e5ad3b364ecfd199d7efe74bf",
-    "tests/ui/verify_selector.py": "e7d564cf94951a6e49d392dc658fb896768b53b6681cb7cedd550eb75ececc2d",
+    "tests/ui/verify_selector.py": "c55740d230413f738de6c9f109fa851bd5e167b19001f4471185f24a5043dd96",
     "tests/ui/verify_split.py": "8ce8d07222146bfb216a60a5791ef6e0473fde5b83ded918ab0ffbdf0d108303",
     "tests/ui/verify_watermark.py": "f4c08548d86b86919ae4813f4f5b93216223041f79de718bbb95ddc9996bbbc3",
     "tests/ui/verify_workbench.py": "cdcdfc7ff0faef9bd4d0abcd7acdbbc90f256919181429dc2e4d3559ca6bc4a7",
@@ -159,6 +164,7 @@
     "tests/unit/test_pdf_png.py": "a61f3306d50a4605fedcbaa13444f5912930849a340e63cf4ba38c280b6a5a0c",
     "tests/unit/test_pdf_rotate.py": "d8ebf210b402450b0baaa3747d47962fc780ae9abf56c9aa2e9bcb05101d78c1",
     "tests/unit/test_pdf_split.py": "ec613f35d5da19f64c1b77f882f686c785118980b9c2c5432c9e087146a0e8e1",
+    "tests/unit/test_updates.py": "3508bef6bfbbcb40a18e4e6db634ebc63ed62ca4da41adadd92fb309ad6b2979",
     "tests/unit/test_watermark.py": "8a6ea0b2359ebdb7eeed43894b649d24af9fc0879b72716f952c6ab1bf62ca0a"
   },
   "evidence": [
@@ -185,6 +191,10 @@
     {
       "path": "docs/feature-workflow-verification.json",
       "sha256": "3b3921006f7b18823866ed32bfaab2a8552e267162d0df1c182349909eb56bcd"
+    },
+    {
+      "path": "docs/updater-verification.json",
+      "sha256": "0f9d86216859137af80b9d17f553c1333369ee051d5031406b3bd9051713cff8"
     }
   ]
 }

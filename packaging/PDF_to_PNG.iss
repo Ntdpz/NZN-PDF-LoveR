@@ -38,6 +38,9 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 [Files]
 Source: "..\build-release-dist\{#AppBaseName}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "preview.png"
 
+[INI]
+Filename: "{app}\PDF_LoveR.install.ini"; Section: "Distribution"; Key: "Kind"; String: "Installer"; Flags: uninsdeleteentry uninsdeletesectionifempty
+
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon

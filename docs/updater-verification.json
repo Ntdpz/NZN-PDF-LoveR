@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "environment": "Windows, Python 3.13, Tcl 8.6",
+  "baseline": "1.15.1 Windows distributions",
+  "candidate": "1.15.2 local test build",
+  "checks": {
+    "home_version_and_update_dialog": "passed at 100% and 125% scaling with a simulated release response",
+    "official_release_asset_selection": "matched all three asset names and checksum entries from the public v1.15.1 release",
+    "candidate_distribution_smoke": "passed for standalone EXE, Portable ZIP and Installer, including uninstall",
+    "candidate_asset_sha256": "matched build manifest for every EXE and ZIP",
+    "installer_upgrade": "restarted 1.15.2 in the previous custom installation directory",
+    "portable_exe_upgrade": "restarted 1.15.2 using the existing renamed EXE path",
+    "portable_zip_upgrade": "restarted 1.15.2 using the existing EXE path and replacement runtime",
+    "portable_exe_rollback": "restored and reopened the prior EXE after a failed launch",
+    "portable_zip_rollback": "restored the prior EXE and runtime after a failed launch",
+    "portable_user_file": "preserved alongside program files",
+    "tampered_download": "rejected by the integrity gate in the unit test"
+  },
+  "scope": "Local update application used the staged helper and test assets. No release was published."
+}

@@ -7,6 +7,7 @@ import customtkinter as ctk
 from pdf_lover.catalog import CATEGORIES, TOOLS, find_tools
 from pdf_lover.ui.icons import app_logo, tool_icon
 from pdf_lover.ui.theme import COLORS as C, FONTS, RADIUS, SPACE as S
+from pdf_lover.ui.update_controls import UpdateControls
 from pdf_lover.version import VERSION
 
 
@@ -46,9 +47,11 @@ class HomePage(ctk.CTkFrame):
         self.label(self.sidebar, "โต๊ะทำงานเอกสาร", font=self.app.font_body, color="graphite-muted").grid(
             row=0, column=2, sticky="w"
         )
-        self.label(self.sidebar, f"ออฟไลน์ · v{VERSION}", font=self.app.font_small, color="graphite-muted").grid(
+        self.label(self.sidebar, f"v{VERSION}", font=self.app.font_small, color="graphite-muted").grid(
             row=0, column=3, padx=S["xl"]
         )
+        self.updates = UpdateControls(self)
+        self.updates.button.grid(row=0, column=4, padx=(0, S["xl"]))
         self.nav_buttons = {}
 
     def _choose_documents(self):

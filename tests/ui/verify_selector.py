@@ -46,7 +46,7 @@ def main():
         assert selector.canvas.xview()==(0.,1.)
         assert 'เลื่อน' not in selector.counter.cget('text')
         # Capture the native window, so an unrelated foreground app cannot enter evidence.
-        out=ROOT/'build-verification/ui';out.mkdir(parents=True,exist_ok=True)
+        out=artifact_path('build-verification/ui');out.mkdir(parents=True,exist_ok=True)
         capture(root,'selector-workbench.png')
         x,y=selector.winfo_rootx()-root.winfo_rootx(),selector.winfo_rooty()-root.winfo_rooty()
         with Image.open(out/'selector-workbench.png') as shot:
