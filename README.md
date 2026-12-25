@@ -1,24 +1,70 @@
-# PDF LoveR
+<div align="center">
+  <img src="assets/cover.png" alt="PDF LoveR by NZN" width="100%" />
 
-<img src="docs/images/nzn-purple-logo.png" alt="NZN owl mascot holding a PDF" width="96" height="96">
+  <br /><br />
 
-PDF LoveR is a free, open-source Windows app for editing, organizing, and converting PDFs. It processes documents locally and works offline.
+  <h1>PDF LoveR</h1>
+  <p><strong>English</strong> · <a href="README.th.md">ภาษาไทย</a></p>
+  <p><b>A free, open-source Windows app that edits, organizes, and converts PDFs locally.</b></p>
 
-[Download for Windows](#download-and-use) · [Report a bug or request a feature](https://github.com/Ntdpz/NZN-PDF-LoveR/issues) · [Contribute](CONTRIBUTING.md)
+  <p>
+    <a href="https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest">
+      <img src="https://img.shields.io/github/v/release/Ntdpz/NZN-PDF-LoveR?style=for-the-badge&amp;label=Version&amp;color=ff6b6b" alt="Latest Version" />
+    </a>
+    <a href="https://github.com/Ntdpz/NZN-PDF-LoveR/releases">
+      <img src="https://img.shields.io/github/downloads/Ntdpz/NZN-PDF-LoveR/total?style=for-the-badge&amp;label=Downloads&amp;color=1dd1a1" alt="Total Downloads" />
+    </a>
+    <img src="https://img.shields.io/badge/Free-100%25_Open_Source-48dbfb?style=for-the-badge" alt="Free and open source" />
+  </p>
 
-![PDF LoveR home screen with the NZN owl mascot in the header](docs/images/nzn-purple-home.png)
+  <br />
 
-## Download and use
+  <a href="https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest">
+    <img src="assets/btn-download-nzn.png" height="80" alt="Download Latest Version" />
+  </a>
 
-Download a build for 64-bit Windows 10 or 11 from [GitHub Releases](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest). The downloads include the Python runtime.
+  <p>
+    <sub>Download the latest version for free · <a href="https://github.com/Ntdpz/NZN-PDF-LoveR/releases">Browse all releases</a></sub>
+  </p>
+</div>
+
+---
+
+## Screenshots
+
+<div align="center">
+  <img src="assets/screen-1.png" width="240" alt="PDF LoveR home screen with search and tool categories" />
+  &nbsp;
+  <img src="assets/screen-2.png" width="240" alt="Merge PDFs with six files in a reorderable preview grid" />
+  &nbsp;
+  <img src="assets/screen-3.png" width="240" alt="PDF editor showing text, highlights, and shapes on a sample page" />
+</div>
+
+---
+
+## Features
+
+- **Edit and annotate.** Draw, highlight, and add Thai or English text, images, and shapes.
+- **Manage pages.** Merge and split PDFs or extract, rotate, and reorder pages using previews.
+- **Export images.** Convert selected pages to PNG, JPG, WebP, or TIFF with control over resolution and file size.
+
+PDF tools work offline. Editing and page-management tools save a new PDF and keep the original intact.
+
+---
+
+## Download and install
+
+1. Open the [latest release](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/latest) and expand **Assets**.
+2. Choose one of the builds below for 64-bit Windows 10 or 11. Each includes the Python runtime.
+3. Follow the steps for your chosen build.
 
 | Download | How to run it |
 | --- | --- |
-| [Portable EXE](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1.exe) | Open the executable. |
-| [Portable ZIP](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1_Portable.zip) | Extract the archive and open the executable. Keep the `_internal` folder beside it. |
-| [Setup EXE](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1_Setup.exe) | Run the installer, then launch PDF LoveR from the Start menu. |
+| [Installer EXE](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1_Setup.exe) | Run the installer, then launch PDF LoveR from the Start menu. |
+| [Standalone Portable EXE](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1.exe) | Open the executable. |
+| [Portable ZIP](https://github.com/Ntdpz/NZN-PDF-LoveR/releases/download/v1.16.1/PDF_LoveR_1.16.1_Portable.zip) | Extract the ZIP and open the executable. Keep its `_internal` folder beside it. |
 
-On the home screen, browse, search, or filter tools by category. Open a tool, add your PDFs, and choose the pages and output settings you need. Editing and page-management tools save a new PDF so the original stays intact.
+On the home screen, browse, search, or filter tools by category. Choose a tool, add your PDFs, and select the pages and output settings you need. Use **Check for updates** on the home screen when running an installed or portable build.
 
 ## PDF tools
 
@@ -35,7 +81,7 @@ On the home screen, browse, search, or filter tools by category. Open a tool, ad
 | [Add a watermark](docs/WATERMARK.md) | Use text or a PNG or JPG image and adjust its position, angle, and opacity. |
 | [Convert PDF to images](docs/IMAGE.md) | Export selected pages as PNG, JPG, WebP, or TIFF and set the DPI, dimensions, or file size limit per image. |
 
-OCR and password-protected PDFs are currently unsupported. Prebuilt downloads are available for 64-bit Windows.
+OCR and password-protected PDFs are currently unsupported.
 
 ## Run from source
 
@@ -52,13 +98,13 @@ python -m pdf_lover
 
 The desktop UI uses CustomTkinter, PDF processing uses PyMuPDF, image handling uses Pillow, and Windows file drops use TkDnD. The shared NZN theme lives in [theme.py](pdf_lover/ui/theme.py). See the [development guide](docs/DEVELOPMENT.md) for test prerequisites and Windows packaging, and the [architecture guide](docs/ARCHITECTURE.md) for the project structure.
 
-## Contribute
+---
 
-Bug reports, feature requests, documentation improvements, and patches are welcome.
+## Feedback and contributions
 
-- For a bug report, include the PDF LoveR version, your Windows version, steps to reproduce, and the expected and actual results. Attach a sample PDF only if you can share it publicly. [Open an issue](https://github.com/Ntdpz/NZN-PDF-LoveR/issues).
-- For a feature request, describe the PDF task you want to complete and what gets in the way today. Browse the [task list](TASKS.md) for planned work.
-- For a pull request, summarize the change and include your verification results. Follow the [contributor guide](CONTRIBUTING.md) for code, tests, and documentation.
+- For a bug report, include the app version, Windows version, steps to reproduce, and the expected and actual results. Attach a sample PDF only if you can share it publicly. [Open an issue](https://github.com/Ntdpz/NZN-PDF-LoveR/issues).
+- For a feature request, describe the PDF task and what gets in the way. [Browse planned work](TASKS.md) or [open an issue](https://github.com/Ntdpz/NZN-PDF-LoveR/issues).
+- For a pull request, summarize the change and how you verified it. [Contributor guide](CONTRIBUTING.md).
 
 ### Verify changes
 
@@ -78,6 +124,17 @@ cargo run --quiet --locked --release -- --feature merge
 cargo run --quiet --locked --release -- --feature merge --with-ui
 ```
 
-## License
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for libraries and components included in the Windows distributions.
 
-PDF LoveR is licensed under the [GNU Affero General Public License v3.0](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for libraries and components included in the Windows distributions.
+---
+
+<div align="center">
+  <br />
+  <a href="https://github.com/Ntdpz">
+    <img src="assets/signature-nzn.png" height="65" alt="Created by NZN" />
+  </a>
+  <p>
+    <b>Developed by NZN</b><br />
+    <sub><a href="https://github.com/Ntdpz?tab=repositories">More projects by NZN</a> • Open source (<a href="LICENSE">AGPL-3.0</a>)</sub>
+  </p>
+</div>
